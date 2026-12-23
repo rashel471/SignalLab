@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * RadixLab — Number System Conversion Engine (converter.js)
+ * SignalLab — Number System Conversion Engine (converter.js)
  * ============================================================================
  * Pure, dependency-free BigInt conversion library supporting:
  *   - Binary (Base 2)
@@ -516,6 +516,107 @@
     return lines.join("\n\n");
   }
 
+  /**
+   * Encode ASCII text into 8-bit binary, decimal, and uppercase hex per character.
+   */
+  function convertAscii(rawText) {
+    const text = String(rawText || "");
+    if (text.length === 0) {
+      return { ok: false, error: "Please enter at least one ASCII character (e.g. GUB or Hi!)." };
+    }
+    if (text.length > 32) {
+      return { ok: false, error: "Please enter 32 characters or fewer for readable encoding breakdown." };
+    }
+
+    const chars = [];
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const code = text.charCodeAt(i);
+      if (code > 127) {
+        return { ok: false, error: "Character '" + ch + "' (code " + code + ") is outside standard 7-bit ASCII (0–127)." };
+      }
+      chars.push({
+        char: ch === " " ? "SPACE" : ch,
+        rawChar: ch,
+        decimal: code,
+        binary: code.toString(2).padStart(8, "0"),
+        hex: code.toString(16).toUpperCase().padStart(2, "0")
+      });
+    }
+
+    return {
+      ok: true,
+      text,
+      chars,
+      binaryStream: chars.map((c) => c.binary).join(""),
+      binarySpaced: chars.map((c) => c.binary).join(" "),
+      hexSpaced: chars.map((c) => c.hex).join(" "),
+      decimalSpaced: chars.map((c) => c.decimal).join(" ")
+    };
+  }
+
+  /**
+   * Validate and convert dotted-decimal IPv4 address into 32-bit binary, hex, class & scope.
+   */
+  function convertIpv4(rawIp) {
+    const ip = String(rawIp || "").trim();
+    const parts = ip.split(".");
+    if (parts.length !== 4) {
+      return { ok: false, error: "Enter a valid IPv4 address with 4 octets separated by dots (e.g. 192.168.1.1)." };
+    }
+
+    const octets = [];
+    for (let i = 0; i < 4; i++) {
+      if (!/^\d{1,3}$/.test(parts[i])) {
+        return { ok: false, error: "Octet " + (i + 1) + " ('" + parts[i] + "') must be an integer between 0 and 255." };
+      }
+      const n = Number(parts[i]);
+      if (n < 0 || n > 255) {
+        return { ok: false, error: "Octet " + (i + 1) + " (" + n + ") is out of range. Each octet must be 0–255." };
+      }
+      octets.push({
+        decimal: n,
+        binary: n.toString(2).padStart(8, "0"),
+        hex: n.toString(16).toUpperCase().padStart(2, "0")
+      });
+    }
+
+    const first = octets[0].decimal;
+    const second = octets[1].decimal;
+    let ipClass = "E";
+    let defaultMask = "Reserved";
+    if (first <= 127) { ipClass = "A"; defaultMask = "255.0.0.0 (/8)"; }
+    else if (first <= 191) { ipClass = "B"; defaultMask = "255.255.0.0 (/16)"; }
+    else if (first <= 223) { ipClass = "C"; defaultMask = "255.255.255.0 (/24)"; }
+    else if (first <= 239) { ipClass = "D"; defaultMask = "Multicast"; }
+
+    let scope = "Public";
+    if (first === 10 || (first === 172 && second >= 16 && second <= 31) || (first === 192 && second === 168)) {
+      scope = "Private (RFC 1918)";
+    } else if (first === 127) {
+      scope = "Loopback";
+    } else if (first === 169 && second === 254) {
+      scope = "Link-Local (APIPA)";
+    } else if (first >= 224 && first <= 239) {
+      scope = "Multicast";
+    } else if (first >= 240) {
+      scope = "Reserved / Experimental";
+    }
+
+    return {
+      ok: true,
+      ip: octets.map((o) => o.decimal).join("."),
+      octets,
+      binaryDotted: octets.map((o) => o.binary).join("."),
+      binaryRaw: octets.map((o) => o.binary).join(""),
+      hexCompact: "0x" + octets.map((o) => o.hex).join(""),
+      hexDotted: octets.map((o) => o.hex).join("."),
+      ipClass,
+      defaultMask,
+      scope
+    };
+  }
+
   global.NumberConverter = {
     DIGITS,
     SUPPORTED_BASES,
@@ -528,6 +629,8 @@
     parseToBigInt,
     formatFromBigInt,
     convert,
-    buildCompactExplanation
+    buildCompactExplanation,
+    convertAscii,
+    convertIpv4
   };
 })(window);

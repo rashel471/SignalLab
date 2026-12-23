@@ -1,14 +1,16 @@
 /**
  * ============================================================================
- * RadixLab — Conversion History Manager (history.js)
+ * SignalLab — Data Communication Lab Activity History (history.js)
+ * ============================================================================
+ * Logs lab runs across Line Coding, Error Lab (CRC/Hamming/Parity/Checksum),
+ * Framing (Bit/Byte Stuffing), and Encoding (ASCII/IPv4/Bases) in localStorage.
  * ============================================================================
  */
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "ns_sim_history_v1";
+  const STORAGE_KEY = "dc_sim_history_v1";
   const MAX_ENTRIES = 100;
-
   let memoryFallback = [];
 
   function loadAll() {
@@ -40,34 +42,32 @@
     const date = new Date(isoString);
     if (Number.isNaN(date.getTime())) return isoString;
     return date.toLocaleString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit"
+      year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
     });
   }
 
-  function add(conversion) {
+  /**
+   * Add a Data Communication lab activity record.
+   * Accepts { module, route, input, result } (also stays compatible with legacy conversion objects).
+   */
+  function add(entry) {
     const entries = loadAll();
-    const latest = entries[0];
+    const moduleName = entry.module || "Encoding";
+    const route = entry.route || (entry.sourceBase ? ("Base " + entry.sourceBase + " → Base " + entry.targetBase) : moduleName);
+    const input = String(entry.input !== undefined ? entry.input : (entry.normalizedInput || ""));
+    const result = String(entry.result || "");
 
-    if (
-      latest &&
-      latest.normalizedInput === conversion.normalizedInput &&
-      latest.sourceBase === conversion.sourceBase &&
-      latest.targetBase === conversion.targetBase
-    ) {
+    const latest = entries[0];
+    if (latest && latest.module === moduleName && latest.input === input && latest.result === result) {
       return { entries, added: false, record: latest };
     }
 
     const record = {
       id: createId(),
-      input: conversion.rawInput,
-      normalizedInput: conversion.normalizedInput,
-      sourceBase: conversion.sourceBase,
-      targetBase: conversion.targetBase,
-      result: conversion.result,
+      module: moduleName,
+      route,
+      input,
+      result,
       timestamp: new Date().toISOString()
     };
 
@@ -77,34 +77,27 @@
   }
 
   function remove(id) {
-    const entries = loadAll().filter((item) => item.id !== id);
-    return saveAll(entries);
+    return saveAll(loadAll().filter((item) => item.id !== id));
   }
 
   function clear() {
-    try {
-      global.localStorage.removeItem(STORAGE_KEY);
-    } catch (_err) {
-      // Ignore storage removal errors
-    }
+    try { global.localStorage.removeItem(STORAGE_KEY); } catch (_err) {}
     memoryFallback = [];
     return [];
   }
 
-  function filter(query, baseFilter) {
+  function filter(query, moduleFilter) {
     const entries = loadAll();
     const q = (query || "").trim().toUpperCase();
-    const bf = baseFilter && baseFilter !== "all" ? Number(baseFilter) : null;
+    const mf = moduleFilter && moduleFilter !== "all" ? moduleFilter : null;
 
     return entries.filter((item) => {
-      if (bf !== null && item.sourceBase !== bf && item.targetBase !== bf) {
-        return false;
-      }
+      if (mf && item.module !== mf) return false;
       if (!q) return true;
       return (
-        item.input.toUpperCase().includes(q) ||
-        item.normalizedInput.toUpperCase().includes(q) ||
-        item.result.toUpperCase().includes(q)
+        String(item.input).toUpperCase().includes(q) ||
+        String(item.result).toUpperCase().includes(q) ||
+        String(item.route).toUpperCase().includes(q)
       );
     });
   }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Interactive Number System Conversion and Visualization Simulator supporting Binary, Decimal, Octal, and Hexadecimal with BigInt precision, step-by-step explanations, learning center, quiz, and history." />
-  <title>Number System Conversion &amp; Visualization Simulator</title>
+  <meta name="description" content="Interactive Data Communication & Signal Visualization Simulator: Number Systems, ASCII/IPv4, Line Coding SVG Waveforms, Parity, Checksum, CRC, Hamming Code, Bit Stuffing, Nyquist & Shannon Capacity." />
+  <title>Data Communication &amp; Signal Visualization Simulator</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -29,8 +29,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <span class="brand-name">RadixLab</span>
-          <span class="brand-subtitle">Base Simulator</span>
+          <span class="brand-name">SignalLab</span>
+          <span class="brand-subtitle">Data Comm Simulator</span>
         </div>
         <button class="icon-btn sidebar-close" id="sidebarCloseBtn" type="button" aria-label="Close navigation menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -44,8 +44,22 @@
         </button>
         <button class="nav-item" type="button" data-section="simulator">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          <span>Converter</span>
-          <span class="nav-badge">12</span>
+          <span>Data Encoding</span>
+          <span class="nav-badge">ASCII</span>
+        </button>
+        <button class="nav-item" type="button" data-section="linecoding">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4v-6h4v12h4v-6h4v-6h4"/></svg>
+          <span>Line Coding</span>
+          <span class="nav-badge">7</span>
+        </button>
+        <button class="nav-item" type="button" data-section="errorlab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Error Lab</span>
+          <span class="nav-badge">4</span>
+        </button>
+        <button class="nav-item" type="button" data-section="framing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M16 6v12"/></svg>
+          <span>Framing &amp; Rate</span>
         </button>
         <button class="nav-item" type="button" data-section="learn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -59,10 +73,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
           <span>History</span>
           <span class="nav-badge nav-badge-muted" id="historyCountBadge">0</span>
-        </button>
-        <button class="nav-item" type="button" data-section="about">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span>About Project</span>
         </button>
       </nav>
 
@@ -112,117 +122,117 @@
             <div class="hero-content">
               <div class="hero-eyebrow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                <span>Welcome to the Interactive CS Lab</span>
+                <span>Interactive Data Communication Lab</span>
               </div>
               <h2 id="home-hero-title" class="hero-title">
-                Number System Conversion &amp; <span class="gradient-text">Visualization Simulator</span>
+                Data Communication &amp; <span class="gradient-text">Signal Visualization Simulator</span>
               </h2>
               <p class="hero-description">
-                Convert numbers seamlessly between <strong>Binary</strong>, <strong>Decimal</strong>, <strong>Octal</strong>, and <strong>Hexadecimal</strong> with arbitrary-precision BigInt math, animated bit visualizations, step-by-step mathematical proofs, interactive quizzes, and persistent conversion history.
+                Explore how data travels from bits to physical signals: convert <strong>Number Systems, ASCII &amp; IPv4</strong>, visualize <strong>Line Coding SVG waveforms</strong>, detect &amp; correct noise with <strong>Parity, Checksum, CRC &amp; Hamming Code</strong>, and calculate <strong>Framing, Nyquist &amp; Shannon</strong> capacity.
               </p>
               <div class="hero-actions">
-                <button class="btn btn-primary btn-lg" type="button" data-goto="simulator">
+                <button class="btn btn-primary btn-lg" type="button" data-goto="linecoding">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h4v-6h4v12h4v-6h4v-6h4"/></svg>
+                  <span>Line Coding Lab</span>
+                </button>
+                <button class="btn btn-secondary btn-lg" type="button" data-goto="errorlab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span>Error Control Lab</span>
+                </button>
+                <button class="btn btn-ghost btn-lg" type="button" data-goto="simulator">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                  <span>Start Converting</span>
+                  <span>Base / ASCII / IPv4</span>
                 </button>
-                <button class="btn btn-secondary btn-lg" type="button" data-goto="learn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                  <span>Learn Number Systems</span>
-                </button>
-                <button class="btn btn-ghost btn-lg" type="button" data-goto="quiz">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
-                  <span>Practice Quiz</span>
-                </button>
-                <button class="btn btn-ghost btn-lg" type="button" data-goto="history">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
-                  <span>View History</span>
+                <button class="btn btn-ghost btn-lg" type="button" data-goto="framing">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M16 6v12"/></svg>
+                  <span>Framing &amp; Rate</span>
                 </button>
               </div>
             </div>
             <div class="hero-visual" aria-hidden="true">
               <div class="radix-preview">
                 <div class="preview-header">
-                  <span>Value: 42</span>
-                  <span class="preview-pill">Live Matrix</span>
+                  <span>TX Pipeline</span>
+                  <span class="preview-pill">OSI Layers 1&ndash;7</span>
                 </div>
                 <div class="preview-row">
-                  <span class="badge-base badge-bin">BIN</span>
-                  <code>101010</code>
+                  <span class="badge-base badge-hex">L7</span>
+                  <code>ASCII &quot;GUB&quot;</code>
                 </div>
                 <div class="preview-row">
-                  <span class="badge-base badge-dec">DEC</span>
-                  <code>42</code>
+                  <span class="badge-base badge-dec">L3</span>
+                  <code>IPv4 32-bit</code>
                 </div>
                 <div class="preview-row">
-                  <span class="badge-base badge-oct">OCT</span>
-                  <code>52</code>
+                  <span class="badge-base badge-oct">L2</span>
+                  <code>CRC / Hamming</code>
                 </div>
                 <div class="preview-row">
-                  <span class="badge-base badge-hex">HEX</span>
-                  <code>2A</code>
+                  <span class="badge-base badge-bin">L1</span>
+                  <code>Manchester</code>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Number System Cards -->
+          <!-- Core Data Communication Labs -->
           <div class="section-heading">
             <div>
-              <h3>The Four Core Number Systems</h3>
-              <p>Select any card to jump directly into converting from that base.</p>
+              <h3>Core Data Communication Labs</h3>
+              <p>Select any card to jump directly into that protocol or layer simulator.</p>
             </div>
           </div>
 
           <div class="base-grid">
-            <article class="base-card base-card-bin" tabindex="0" role="button" data-preset-source="2" data-preset-target="10" data-preset-value="1101" aria-label="Binary Base 2 — Try example 1101">
+            <article class="base-card base-card-bin" tabindex="0" role="button" data-goto="linecoding" aria-label="Line Coding Lab">
               <div class="base-card-top">
-                <span class="base-icon">01</span>
-                <span class="badge-base badge-bin">Base 2</span>
+                <span class="base-icon">L1</span>
+                <span class="badge-base badge-bin">7 Schemes</span>
               </div>
-              <h4>Binary</h4>
-              <p class="base-card-desc">The native language of digital electronics. Uses only two symbols (<code>0</code> and <code>1</code>) to represent off/on voltage states in CPUs, RAM, and storage.</p>
+              <h4>Line Coding</h4>
+              <p class="base-card-desc">Convert digital bit streams into SVG voltage waveforms: NRZ-L, NRZ-I, RZ, Manchester, Differential Manchester, Bipolar-AMI, and Unipolar.</p>
               <div class="base-card-meta">
-                <span>Digits: <code>0–1</code></span>
-                <span>Example: <code>1101₂ = 13₁₀</code></span>
+                <span>Feature: <code>Side-by-side compare</code></span>
+                <span>Layer: <code>Physical (L1)</code></span>
               </div>
             </article>
 
-            <article class="base-card base-card-dec" tabindex="0" role="button" data-preset-source="10" data-preset-target="2" data-preset-value="25" aria-label="Decimal Base 10 — Try example 25">
+            <article class="base-card base-card-dec" tabindex="0" role="button" data-goto="errorlab" aria-label="Error Control Lab">
               <div class="base-card-top">
-                <span class="base-icon">10</span>
-                <span class="badge-base badge-dec">Base 10</span>
+                <span class="base-icon">L2</span>
+                <span class="badge-base badge-dec">4 Methods</span>
               </div>
-              <h4>Decimal</h4>
-              <p class="base-card-desc">The everyday human counting system built around ten digits (<code>0</code>–<code>9</code>). Each column left of the units place multiplies its positional weight by 10.</p>
+              <h4>Error Control</h4>
+              <p class="base-card-desc">Protect frames against channel noise with CRC modulo-2 XOR division, Hamming auto-correction, Parity Bit, and 8-bit Checksum.</p>
               <div class="base-card-meta">
-                <span>Digits: <code>0–9</code></span>
-                <span>Example: <code>25₁₀ = 11001₂</code></span>
+                <span>Feature: <code>Click-to-flip noise</code></span>
+                <span>Layer: <code>Data Link (L2)</code></span>
               </div>
             </article>
 
-            <article class="base-card base-card-oct" tabindex="0" role="button" data-preset-source="8" data-preset-target="2" data-preset-value="755" aria-label="Octal Base 8 — Try example 755">
+            <article class="base-card base-card-oct" tabindex="0" role="button" data-goto="framing" aria-label="Framing and Channel Capacity Lab">
               <div class="base-card-top">
-                <span class="base-icon">07</span>
-                <span class="badge-base badge-oct">Base 8</span>
+                <span class="base-icon">C=</span>
+                <span class="badge-base badge-oct">L1 &amp; L2</span>
               </div>
-              <h4>Octal</h4>
-              <p class="base-card-desc">A compact shorthand for binary using digits <code>0</code>–<code>7</code>. Each octal digit represents exactly 3 binary bits, commonly used in Unix file permissions (<code>755</code>).</p>
+              <h4>Framing &amp; Rate</h4>
+              <p class="base-card-desc">Visualize HDLC bit stuffing (<code>01111110</code>) and byte stuffing (<code>FLAG/ESC</code>), plus live Nyquist and Shannon channel capacity calculators.</p>
               <div class="base-card-meta">
-                <span>Digits: <code>0–7</code></span>
-                <span>Example: <code>755₈ = 493₁₀</code></span>
+                <span>Formulas: <code>2B log₂L</code> &bull; <code>B log₂(1+SNR)</code></span>
+                <span>Layer: <code>Data Link / Physical</code></span>
               </div>
             </article>
 
-            <article class="base-card base-card-hex" tabindex="0" role="button" data-preset-source="16" data-preset-target="2" data-preset-value="1F4" aria-label="Hexadecimal Base 16 — Try example 1F4">
+            <article class="base-card base-card-hex" tabindex="0" role="button" data-goto="simulator" aria-label="Data Encoding Lab">
               <div class="base-card-top">
-                <span class="base-icon">FF</span>
-                <span class="badge-base badge-hex">Base 16</span>
+                <span class="base-icon">IP</span>
+                <span class="badge-base badge-hex">L3 &amp; L7</span>
               </div>
-              <h4>Hexadecimal</h4>
-              <p class="base-card-desc">Uses digits <code>0</code>–<code>9</code> and letters <code>A</code>–<code>F</code> (10–15). Each hex digit maps cleanly to 4 bits (a nibble), ideal for memory addresses, IPv6, and RGB web colors.</p>
+              <h4>Data Encoding</h4>
+              <p class="base-card-desc">Encode ASCII text into 8-bit transmission bytes and dissect IPv4 addresses into 32-bit binary octets, hex, class, and default mask.</p>
               <div class="base-card-meta">
-                <span>Digits: <code>0–9, A–F</code></span>
-                <span>Example: <code>1F4₁₆ = 500₁₀</code></span>
+                <span>Modes: <code>ASCII &bull; IPv4 &bull; Radix</code></span>
+                <span>Handoff: <code>Plot Waveform &rarr;</code></span>
               </div>
             </article>
           </div>
@@ -230,24 +240,24 @@
           <!-- Stats / Highlights -->
           <div class="stats-grid">
             <div class="stat-card">
-              <div class="stat-value">12</div>
-              <div class="stat-label">Directed Conversions</div>
-              <div class="stat-sub">Every pair across bases 2, 8, 10 &amp; 16</div>
+              <div class="stat-value">7</div>
+              <div class="stat-label">Line Coding Schemes</div>
+              <div class="stat-sub">NRZ-L, NRZ-I, RZ, Manchester, AMI &amp; more</div>
             </div>
             <div class="stat-card">
-              <div class="stat-value">BigInt</div>
-              <div class="stat-label">Unlimited Integer Size</div>
-              <div class="stat-sub">Zero IEEE-754 floating-point errors</div>
+              <div class="stat-value">4</div>
+              <div class="stat-label">Error Control Labs</div>
+              <div class="stat-sub">Parity, Checksum, CRC XOR &amp; Hamming</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">12+2</div>
+              <div class="stat-label">Encoding Modes</div>
+              <div class="stat-sub">All 12 bases plus ASCII &amp; IPv4</div>
             </div>
             <div class="stat-card">
               <div class="stat-value" id="homeHistoryStat">0</div>
-              <div class="stat-label">Saved Conversions</div>
+              <div class="stat-label">Saved Lab Runs</div>
               <div class="stat-sub">Stored locally in your browser</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-value">3</div>
-              <div class="stat-label">Quiz Difficulty Tiers</div>
-              <div class="stat-sub">Beginner, Intermediate &amp; Advanced</div>
             </div>
           </div>
         </section>
@@ -256,15 +266,17 @@
         <section class="view" id="view-simulator" aria-labelledby="sim-heading">
           <div class="section-heading">
             <div>
-              <h3 id="sim-heading">Interactive Conversion Simulator</h3>
-              <p>Enter any non-negative integer and inspect the exact step-by-step mathematical proof. Supports arbitrary-length integers via <code>BigInt</code>.</p>
+              <h3 id="sim-heading">Data Representation &amp; Base Converter</h3>
+              <p>Switch between all 12 <code>BigInt</code> base conversions, <strong>ASCII text</strong> encoding, and <strong>IPv4</strong> 32-bit binary breakdown.</p>
             </div>
-            <span class="info-tag" title="Fractional numbers (e.g. 10.5) and negative values are rejected in this integer-focused simulator.">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-              Integer-only mode
-            </span>
+            <div class="method-tabs" role="tablist" aria-label="Converter mode">
+              <button type="button" class="method-tab active" data-sim-mode="bases">Number Bases</button>
+              <button type="button" class="method-tab" data-sim-mode="ascii">ASCII Text</button>
+              <button type="button" class="method-tab" data-sim-mode="ipv4">IPv4 Address</button>
+            </div>
           </div>
 
+          <div id="simModeBases">
           <div class="simulator-layout">
             <!-- Input & Controls Panel -->
             <div class="card sim-input-card">
@@ -372,6 +384,12 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="11" y="4" width="10" height="16" rx="1"/></svg>
                   <span>Copy Grouped</span>
                 </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="sendBitsToLineBtn" title="Plot these binary bits as a digital waveform">
+                  <span>Plot Waveform &rarr;</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="sendBitsToCrcBtn" title="Send these binary bits to CRC Error Lab">
+                  <span>Check CRC &rarr;</span>
+                </button>
                 <span class="saved-indicator" id="savedIndicator" aria-live="polite"></span>
               </div>
 
@@ -425,229 +443,394 @@
             </div>
             <div id="stepsContent" class="steps-content"></div>
           </div>
+          </div><!-- /#simModeBases -->
+
+          <!-- ASCII Text Mode -->
+          <div id="simModeAscii" hidden>
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h4>ASCII Text &rarr; Binary / Hex Encoder</h4>
+                  <p>Inspect how characters are encoded into 8-bit bytes for data transmission.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="asciiSendToWaveBtn">Plot First 4 Bytes &rarr;</button>
+              </div>
+              <div class="inline-form-row">
+                <input type="text" id="asciiInput" class="number-input compact-input" value="GUB" maxlength="32" placeholder="e.g. GUB or Hi!" aria-label="ASCII text input" />
+                <button type="button" class="btn btn-primary" id="asciiConvertBtn">Encode ASCII</button>
+              </div>
+              <div class="input-feedback error-box" id="asciiError" hidden></div>
+              <div id="asciiResultWrap" class="dc-output-stack"></div>
+            </div>
+          </div>
+
+          <!-- IPv4 Address Mode -->
+          <div id="simModeIpv4" hidden>
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h4>IPv4 Dotted-Decimal &harr; 32-Bit Binary / Hex</h4>
+                  <p>Break down any IPv4 address into four 8-bit octets, hex representation, class, and default mask.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="ipv4SendToWaveBtn">Plot Octet 1 &rarr;</button>
+              </div>
+              <div class="inline-form-row">
+                <input type="text" id="ipv4Input" class="number-input compact-input" value="192.168.1.1" placeholder="e.g. 192.168.1.1" aria-label="IPv4 address input" />
+                <button type="button" class="btn btn-primary" id="ipv4ConvertBtn">Analyze IPv4</button>
+              </div>
+              <div class="presets-bar" style="margin-top:12px; padding-top:12px;">
+                <span class="presets-label">Examples:</span>
+                <button type="button" class="preset-pill" data-ipv4="10.0.0.1">10.0.0.1 (Class A)</button>
+                <button type="button" class="preset-pill" data-ipv4="172.16.5.4">172.16.5.4 (Class B)</button>
+                <button type="button" class="preset-pill" data-ipv4="192.168.1.1">192.168.1.1 (Class C)</button>
+                <button type="button" class="preset-pill" data-ipv4="127.0.0.1">127.0.0.1 (Loopback)</button>
+              </div>
+              <div class="input-feedback error-box" id="ipv4Error" hidden></div>
+              <div id="ipv4ResultWrap" class="dc-output-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================== LINE CODING LAB ======================== -->
+        <section class="view" id="view-linecoding" aria-labelledby="lc-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="lc-heading">Line Coding Waveform Visualizer</h3>
+              <p>Convert any digital bit stream into real-time physical voltage waveforms using crisp SVG plots.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="lc-controls-grid">
+              <div class="field-group">
+                <label for="lcBitInput">Binary Bit Stream (up to 32 bits)</label>
+                <input type="text" id="lcBitInput" class="number-input compact-input" value="10110010" placeholder="e.g. 10110010" />
+              </div>
+              <div class="field-group">
+                <label for="lcSchemeSelect">Primary Scheme</label>
+                <select id="lcSchemeSelect" class="select-input">
+                  <option value="nrzl">Polar NRZ-L</option>
+                  <option value="nrzi">Polar NRZ-I</option>
+                  <option value="manchester" selected>Manchester (IEEE 802.3)</option>
+                  <option value="diff_manchester">Differential Manchester</option>
+                  <option value="ami">Bipolar-AMI</option>
+                  <option value="rz">Polar RZ</option>
+                  <option value="unipolar">Unipolar NRZ</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="lcCompareSelect">Compare With (Optional)</label>
+                <select id="lcCompareSelect" class="select-input">
+                  <option value="none">Single waveform</option>
+                  <option value="nrzl" selected>Polar NRZ-L</option>
+                  <option value="nrzi">Polar NRZ-I</option>
+                  <option value="manchester">Manchester (IEEE 802.3)</option>
+                  <option value="diff_manchester">Differential Manchester</option>
+                  <option value="ami">Bipolar-AMI</option>
+                  <option value="rz">Polar RZ</option>
+                  <option value="unipolar">Unipolar NRZ</option>
+                </select>
+              </div>
+            </div>
+            <div class="presets-bar">
+              <span class="presets-label">Presets:</span>
+              <button type="button" class="preset-pill" data-lc-bits="10110010">10110010</button>
+              <button type="button" class="preset-pill" data-lc-bits="00001111">00001111 (DC test)</button>
+              <button type="button" class="preset-pill" data-lc-bits="10101010">10101010 (Clock)</button>
+              <button type="button" class="preset-pill" data-lc-bits="111000101">111000101</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="lcInitToggleBtn" title="Toggle initial voltage level for NRZ-I and Differential Manchester" style="margin-left:auto;">Initial Level: +V</button>
+            </div>
+            <div class="input-feedback error-box" id="lcError" hidden></div>
+          </div>
+
+          <div id="lcWaveformsWrap" class="dc-output-stack" style="margin-top:18px;"></div>
+        </section>
+
+        <!-- ======================== ERROR CONTROL LAB ======================== -->
+        <section class="view" id="view-errorlab" aria-labelledby="err-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="err-heading">Error Detection &amp; Correction Lab</h3>
+              <p>Encode data, click any transmitted bit to simulate <strong>channel noise</strong>, and watch the receiver detect or fix the error.</p>
+            </div>
+            <div class="method-tabs" role="tablist" aria-label="Error control method">
+              <button type="button" class="method-tab active" data-err-tab="crc">CRC (XOR)</button>
+              <button type="button" class="method-tab" data-err-tab="hamming">Hamming Code</button>
+              <button type="button" class="method-tab" data-err-tab="parity">Parity Bit</button>
+              <button type="button" class="method-tab" data-err-tab="checksum">Checksum</button>
+            </div>
+          </div>
+
+          <!-- CRC Panel -->
+          <div id="errPanelCrc" class="card">
+            <h4>CRC (Cyclic Redundancy Check &mdash; Modulo-2 XOR Division)</h4>
+            <p class="card-sub">Sender appends <code>(k − 1)</code> zeros and divides by the generator polynomial. Click any transmitted bit below to inject a noise flip.</p>
+            <div class="err-form-grid">
+              <div class="field-group">
+                <label for="crcDataInput">Data Bits</label>
+                <input type="text" id="crcDataInput" class="number-input compact-input" value="1101011011" placeholder="e.g. 1101011011" />
+              </div>
+              <div class="field-group">
+                <label for="crcDivInput">Generator Polynomial (Divisor)</label>
+                <input type="text" id="crcDivInput" class="number-input compact-input" value="10011" placeholder="e.g. 10011" />
+              </div>
+              <button type="button" class="btn btn-primary" id="crcComputeBtn" style="align-self:end; height:46px;">Compute CRC</button>
+            </div>
+            <div class="presets-bar">
+              <span class="presets-label">Divisor presets:</span>
+              <button type="button" class="preset-pill" data-crc-data="1101011011" data-crc-div="10011">CRC-4 (10011)</button>
+              <button type="button" class="preset-pill" data-crc-data="100100" data-crc-div="1101">Simple (1101)</button>
+              <button type="button" class="preset-pill" data-crc-data="11010011" data-crc-div="100101">CRC-5 (100101)</button>
+            </div>
+            <div class="input-feedback error-box" id="crcError" hidden></div>
+            <div id="crcOutput" class="dc-output-stack"></div>
+          </div>
+
+          <!-- Hamming Panel -->
+          <div id="errPanelHamming" class="card" hidden>
+            <h4>Hamming Code (Single-Bit Error Correction)</h4>
+            <p class="card-sub">Parity bits sit at powers of 2 (positions <code>1, 2, 4, 8…</code>, 1-indexed left &rarr; right). Flip any received bit to watch the syndrome detect and auto-correct it.</p>
+            <div class="inline-form-row">
+              <input type="text" id="hammingDataInput" class="number-input compact-input" value="1011" maxlength="16" placeholder="e.g. 1011" aria-label="Hamming data bits" />
+              <button type="button" class="btn btn-primary" id="hammingEncodeBtn">Encode Hamming</button>
+            </div>
+            <div class="presets-bar" style="margin-top:12px; padding-top:12px;">
+              <span class="presets-label">Examples:</span>
+              <button type="button" class="preset-pill" data-ham="1011">1011 &rarr; Hamming(7,4)</button>
+              <button type="button" class="preset-pill" data-ham="1101001">1101001 &rarr; Hamming(11,7)</button>
+              <button type="button" class="preset-pill" data-ham="10101100">8-bit byte</button>
+            </div>
+            <div class="input-feedback error-box" id="hammingError" hidden></div>
+            <div id="hammingOutput" class="dc-output-stack"></div>
+          </div>
+
+          <!-- Parity Panel -->
+          <div id="errPanelParity" class="card" hidden>
+            <h4>Single-Bit Parity Check (Even / Odd)</h4>
+            <p class="card-sub">Counts <code>1</code> bits and appends a parity bit. Flip 1 bit vs. 2 bits below to see why parity misses even-numbered errors.</p>
+            <div class="err-form-grid">
+              <div class="field-group">
+                <label for="parityDataInput">Data Bits</label>
+                <input type="text" id="parityDataInput" class="number-input compact-input" value="1011001" placeholder="e.g. 1011001" />
+              </div>
+              <div class="field-group">
+                <label for="parityModeSelect">Parity Mode</label>
+                <select id="parityModeSelect" class="select-input">
+                  <option value="even" selected>Even Parity</option>
+                  <option value="odd">Odd Parity</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="parityComputeBtn" style="align-self:end; height:46px;">Generate Parity</button>
+            </div>
+            <div class="input-feedback error-box" id="parityError" hidden></div>
+            <div id="parityOutput" class="dc-output-stack"></div>
+          </div>
+
+          <!-- Checksum Panel -->
+          <div id="errPanelChecksum" class="card" hidden>
+            <h4>8-Bit Internet Checksum (1&rsquo;s Complement)</h4>
+            <p class="card-sub">Adds bytes using end-around carry, then takes the 1&rsquo;s complement. Receiver sums all segments including checksum; result <code>00000000</code> means no error.</p>
+            <div class="inline-form-row">
+              <input type="text" id="checksumInput" class="number-input compact-input" value="10110011 10101011 01011010" placeholder="Space-separated bytes" aria-label="Checksum bytes" />
+              <button type="button" class="btn btn-primary" id="checksumComputeBtn">Compute Checksum</button>
+            </div>
+            <div class="input-feedback error-box" id="checksumError" hidden></div>
+            <div id="checksumOutput" class="dc-output-stack"></div>
+          </div>
+        </section>
+
+        <!-- ======================== FRAMING & CAPACITY ======================== -->
+        <section class="view" id="view-framing" aria-labelledby="frame-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="frame-heading">Framing &amp; Channel Capacity Lab</h3>
+              <p>Demonstrate Data Link Layer stuffing rules and compute theoretical bandwidth limits using Nyquist &amp; Shannon theorems.</p>
+            </div>
+          </div>
+
+          <div class="learn-grid-2">
+            <!-- Bit Stuffing -->
+            <div class="card">
+              <h4>Bit Stuffing / Destuffing (HDLC)</h4>
+              <p class="card-sub">Inserts a stuffed <code>0</code> after every 5 consecutive <code>1</code>s so payload data never mimics flag <code>01111110</code>.</p>
+              <div class="inline-form-row">
+                <input type="text" id="bitStuffInput" class="number-input compact-input" value="0111111011111011" placeholder="e.g. 01111110111110" aria-label="Bit stuffing payload" />
+                <button type="button" class="btn btn-primary" id="bitStuffBtn">Stuff</button>
+              </div>
+              <div class="input-feedback error-box" id="bitStuffError" hidden></div>
+              <div id="bitStuffOutput" class="dc-output-stack"></div>
+            </div>
+
+            <!-- Byte Stuffing -->
+            <div class="card">
+              <h4>Byte (Character) Stuffing</h4>
+              <p class="card-sub">Escapes any payload token matching <code>FLAG</code> or <code>ESC</code> by prefixing an <code>ESC</code> byte.</p>
+              <div class="inline-form-row">
+                <input type="text" id="byteStuffInput" class="number-input compact-input" value="A B FLAG C ESC D" placeholder="Space-separated tokens" aria-label="Byte stuffing payload" />
+                <button type="button" class="btn btn-primary" id="byteStuffBtn">Frame</button>
+              </div>
+              <div class="input-feedback error-box" id="byteStuffError" hidden></div>
+              <div id="byteStuffOutput" class="dc-output-stack"></div>
+            </div>
+          </div>
+
+          <!-- Channel Capacity Calculators -->
+          <div class="learn-grid-2">
+            <div class="card">
+              <h4>Nyquist Bit Rate (Noiseless Channel)</h4>
+              <div class="formula-box">C = 2 &times; B &times; log<sub>2</sub>(L)</div>
+              <div class="err-form-grid" style="grid-template-columns:1fr 1fr;">
+                <div class="field-group">
+                  <label for="nyqBandwidth">Bandwidth B (Hz)</label>
+                  <input type="number" id="nyqBandwidth" class="select-input" value="3000" min="1" />
+                </div>
+                <div class="field-group">
+                  <label for="nyqLevels">Signal Levels (L)</label>
+                  <input type="number" id="nyqLevels" class="select-input" value="4" min="2" />
+                </div>
+              </div>
+              <div id="nyqOutput" class="dc-output-stack"></div>
+            </div>
+
+            <div class="card">
+              <h4>Shannon Capacity (Noisy Channel)</h4>
+              <div class="formula-box">C = B &times; log<sub>2</sub>(1 + SNR)</div>
+              <div class="err-form-grid" style="grid-template-columns:1fr 1fr auto;">
+                <div class="field-group">
+                  <label for="shanBandwidth">Bandwidth B (Hz)</label>
+                  <input type="number" id="shanBandwidth" class="select-input" value="3000" min="1" />
+                </div>
+                <div class="field-group">
+                  <label for="shanSnr">SNR Value</label>
+                  <input type="number" id="shanSnr" class="select-input" value="30" step="0.1" />
+                </div>
+                <div class="field-group">
+                  <label for="shanUnit">Unit</label>
+                  <select id="shanUnit" class="select-input" style="width:92px;">
+                    <option value="db" selected>dB</option>
+                    <option value="linear">Linear</option>
+                  </select>
+                </div>
+              </div>
+              <div id="shanOutput" class="dc-output-stack"></div>
+            </div>
+          </div>
         </section>
 
         <!-- ======================== LEARNING CENTER ======================== -->
         <section class="view" id="view-learn" aria-labelledby="learn-heading">
           <div class="section-heading">
             <div>
-              <h3 id="learn-heading">Number Systems Learning Center</h3>
-              <p>A concise computer science reference covering radix fundamentals, digit tables, conversion algorithms, and real-world uses.</p>
+              <h3 id="learn-heading">Data Communication Learning Center</h3>
+              <p>A concise university reference covering Physical Layer signaling, error control, framing protocols, and channel capacity theorems.</p>
             </div>
           </div>
 
-          <!-- Core Concepts -->
           <div class="learn-grid-2">
             <article class="card learn-card">
               <div class="learn-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h4v-6h4v12h4v-6h4v-6h4"/></svg>
               </div>
-              <h4>What is a Number System?</h4>
-              <p>A <strong>number system</strong> is a structured notation for writing numeric values using a finite set of symbols (digits). Modern computing uses <em>positional</em> systems, where a digit's value depends both on the digit itself and its position from right to left.</p>
-              <div class="formula-box">
-                Value = &Sigma; (d<sub>i</sub> &times; b<sup>i</sup>)
-              </div>
-              <p class="learn-muted">Where <code>d<sub>i</sub></code> is the digit at index <code>i</code> (starting at <code>0</code> on the right) and <code>b</code> is the base (radix).</p>
+              <h4>Digital Signal Encoding (Line Coding)</h4>
+              <p>Line coding converts a sequence of binary <code>0</code>s and <code>1</code>s into electrical voltage waveforms for baseband transmission over copper or optical links.</p>
+              <ul class="clean-list">
+                <li><strong>DC Component:</strong> Non-zero average voltage blocks AC-coupled links; Bipolar-AMI and Manchester avoid DC bias.</li>
+                <li><strong>Self-Synchronization:</strong> Receivers extract the clock from transitions—Manchester guarantees a mid-bit flip every bit.</li>
+                <li><strong>Bandwidth Trade-off:</strong> RZ and Manchester double the baud rate compared to NRZ.</li>
+              </ul>
             </article>
 
             <article class="card learn-card">
               <div class="learn-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
-              <h4>What is a Base or Radix?</h4>
-              <p>The <strong>base</strong> (also called <strong>radix</strong>) is the count of unique digits a number system uses, including zero. When a column fills up past <code>b &minus; 1</code>, we reset it to <code>0</code> and carry <code>1</code> to the next position left.</p>
+              <h4>Error Detection vs. Correction</h4>
+              <p>Noise on physical channels flips bits during transmission. Data Link protocols add structured redundancy to protect every frame.</p>
               <ul class="clean-list">
-                <li><strong>Base 2 (Binary):</strong> carries after <code>1</code> &rarr; digits <code>0, 1</code></li>
-                <li><strong>Base 8 (Octal):</strong> carries after <code>7</code> &rarr; digits <code>0–7</code></li>
-                <li><strong>Base 10 (Decimal):</strong> carries after <code>9</code> &rarr; digits <code>0–9</code></li>
-                <li><strong>Base 16 (Hexadecimal):</strong> carries after <code>F</code> &rarr; digits <code>0–9, A–F</code></li>
+                <li><strong>Parity Bit:</strong> Catches odd-numbered bit flips; misses even-numbered flips.</li>
+                <li><strong>Checksum (1&rsquo;s Complement):</strong> Fast software check used in IPv4, UDP, and TCP headers.</li>
+                <li><strong>CRC (Modulo-2 XOR):</strong> Detects burst errors with very high reliability.</li>
+                <li><strong>Hamming Code:</strong> Locates and <em>auto-corrects</em> single-bit errors via syndrome math.</li>
               </ul>
             </article>
           </div>
 
-          <!-- Why computers use different bases -->
-          <div class="card learn-wide-card">
-            <h4>Why Are Different Number Systems Used in Computers?</h4>
-            <div class="reason-grid">
-              <div class="reason-item">
-                <span class="badge-base badge-bin">Binary</span>
-                <h5>Hardware Reliability</h5>
-                <p>Transistors reliably distinguish two voltage levels (LOW/HIGH = <code>0</code>/<code>1</code>), minimizing electrical noise errors inside CPUs and logic gates.</p>
-              </div>
-              <div class="reason-item">
-                <span class="badge-base badge-oct">Octal</span>
-                <h5>3-Bit Compactness</h5>
-                <p>Because <code>8 = 2³</code>, every octal digit compresses 3 bits. It shines in Unix file permissions like <code>chmod 755</code> (<code>rwx r-x r-x</code>).</p>
-              </div>
-              <div class="reason-item">
-                <span class="badge-base badge-hex">Hexadecimal</span>
-                <h5>4-Bit Human Readability</h5>
-                <p>Because <code>16 = 2⁴</code>, one byte (8 bits) becomes exactly <strong>two hex digits</strong> (<code>00</code>–<code>FF</code>). Used in RAM addresses, MAC/IPv6 addresses, and CSS colors.</p>
-              </div>
-              <div class="reason-item">
-                <span class="badge-base badge-dec">Decimal</span>
-                <h5>Human Interface</h5>
-                <p>Computers translate binary results into base 10 for user interfaces, financial systems, clocks, and everyday measurements.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Interactive 4-System Breakdown -->
-          <div class="learn-grid-4">
-            <article class="card sys-detail-card">
-              <div class="sys-detail-head">
-                <span class="badge-base badge-bin">Base 2</span>
-                <h5>Binary</h5>
-              </div>
-              <p>Positional weights double each step left: <code>1, 2, 4, 8, 16, 32, 64, 128…</code></p>
-              <div class="mini-example">
-                <code>10110₂</code> = 16 + 4 + 2 = <strong>22₁₀</strong>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-preset-source="2" data-preset-target="10" data-preset-value="10110">Try in Simulator &rarr;</button>
+          <div class="learn-grid-2">
+            <article class="card learn-card">
+              <h4>Data Link Framing (Stuffing)</h4>
+              <p>Receivers need unambiguous frame boundaries inside a continuous stream of bits or bytes:</p>
+              <ul class="clean-list">
+                <li><strong>HDLC Bit Stuffing:</strong> Wraps frames in flag <code>01111110</code> and inserts a <code>0</code> after every five consecutive <code>1</code>s inside payload data.</li>
+                <li><strong>Byte Stuffing:</strong> Prefixes an <code>ESC</code> byte before any payload byte matching <code>FLAG</code> or <code>ESC</code>.</li>
+              </ul>
             </article>
 
-            <article class="card sys-detail-card">
-              <div class="sys-detail-head">
-                <span class="badge-base badge-dec">Base 10</span>
-                <h5>Decimal</h5>
-              </div>
-              <p>Positional weights scale by 10: <code>1, 10, 100, 1000…</code></p>
-              <div class="mini-example">
-                <code>347₁₀</code> = 300 + 40 + 7 = <strong>347₁₀</strong>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-preset-source="10" data-preset-target="16" data-preset-value="347">Try in Simulator &rarr;</button>
-            </article>
-
-            <article class="card sys-detail-card">
-              <div class="sys-detail-head">
-                <span class="badge-base badge-oct">Base 8</span>
-                <h5>Octal</h5>
-              </div>
-              <p>Positional weights scale by 8: <code>1, 8, 64, 512, 4096…</code></p>
-              <div class="mini-example">
-                <code>145₈</code> = 64 + 32 + 5 = <strong>101₁₀</strong>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-preset-source="8" data-preset-target="10" data-preset-value="145">Try in Simulator &rarr;</button>
-            </article>
-
-            <article class="card sys-detail-card">
-              <div class="sys-detail-head">
-                <span class="badge-base badge-hex">Base 16</span>
-                <h5>Hexadecimal</h5>
-              </div>
-              <p>Positional weights scale by 16: <code>1, 16, 256, 4096…</code> (A=10…F=15)</p>
-              <div class="mini-example">
-                <code>2F₁₆</code> = 32 + 15 = <strong>47₁₀</strong>
-              </div>
-              <button type="button" class="btn btn-ghost btn-sm" data-preset-source="16" data-preset-target="10" data-preset-value="2F">Try in Simulator &rarr;</button>
+            <article class="card learn-card">
+              <h4>Theoretical Channel Limits</h4>
+              <div class="formula-box">Nyquist (Noiseless): C = 2B &times; log<sub>2</sub>(L)</div>
+              <div class="formula-box">Shannon (Noisy): C = B &times; log<sub>2</sub>(1 + SNR)</div>
+              <p class="learn-muted">Where <code>B</code> is bandwidth in Hz, <code>L</code> is signal levels, and <code>SNR = 10<sup>dB/10</sup></code> is the linear signal-to-noise power ratio.</p>
             </article>
           </div>
 
-          <!-- Conversion Rules Table -->
-          <div class="card learn-wide-card">
-            <h4>Conversion Rules Quick Reference</h4>
+          <div class="card learn-wide-card" style="margin-top:16px;">
+            <h4>Error Control Comparison Matrix</h4>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
-                  <tr>
-                    <th>Conversion Path</th>
-                    <th>Algorithm</th>
-                    <th>Key Rule</th>
-                    <th>Example</th>
-                  </tr>
+                  <tr><th>Method</th><th>Capability</th><th>Strength</th><th>Common Use</th></tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Decimal &rarr; Any Base (<code>b</code>)</td>
-                    <td>Repeated Division</td>
-                    <td>Divide by <code>b</code> until quotient is 0. Read remainders <strong>bottom &rarr; top</strong>.</td>
-                    <td><code>25₁₀ &rarr; 11001₂</code></td>
-                  </tr>
-                  <tr>
-                    <td>Any Base (<code>b</code>) &rarr; Decimal</td>
-                    <td>Positional Expansion</td>
-                    <td>Multiply each digit by <code>b<sup>position</sup></code> (from right, starting at 0) and sum.</td>
-                    <td><code>1101₂ &rarr; 13₁₀</code></td>
-                  </tr>
-                  <tr>
-                    <td>Binary &harr; Octal</td>
-                    <td>3-Bit Grouping</td>
-                    <td>Since <code>8 = 2³</code>, group bits in threes from the right (pad left with 0s).</td>
-                    <td><code>111101₂ &rarr; 75₈</code></td>
-                  </tr>
-                  <tr>
-                    <td>Binary &harr; Hexadecimal</td>
-                    <td>4-Bit Grouping</td>
-                    <td>Since <code>16 = 2⁴</code>, group bits in fours (nibbles) from the right.</td>
-                    <td><code>11111010₂ &rarr; FA₁₆</code></td>
-                  </tr>
-                  <tr>
-                    <td>Octal &harr; Hexadecimal</td>
-                    <td>Bridge via Binary / Decimal</td>
-                    <td>Convert to Binary (expand/regroup) or to Decimal first, then to the target base.</td>
-                    <td><code>755₈ &rarr; 1ED₁₆</code></td>
-                  </tr>
+                  <tr><td>Single Parity Bit</td><td>Detection only</td><td>Lowest overhead (1 bit)</td><td>Simple serial links, ASCII</td></tr>
+                  <tr><td>1&rsquo;s-Complement Checksum</td><td>Detection only</td><td>Fast integer addition</td><td>IPv4, TCP, UDP headers</td></tr>
+                  <tr><td>CRC (Polynomial XOR)</td><td>Detection only</td><td>Excellent burst-error detection</td><td>Ethernet, Wi-Fi, HDLC</td></tr>
+                  <tr><td>Hamming Code</td><td>Detection + Correction</td><td>Fixes single-bit error via syndrome</td><td>ECC memory, telemetry</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <!-- 0-15 Reference Table + Interactive Color Demo -->
-          <div class="learn-split">
-            <div class="card">
-              <div class="card-header-row">
-                <div>
-                  <h4>Digit Correspondence Table (0–15)</h4>
-                  <p>Click any row to load that value into the simulator.</p>
-                </div>
-              </div>
-              <div class="table-wrap">
-                <table class="data-table ref-table" id="digitRefTable">
-                  <thead>
-                    <tr>
-                      <th>Decimal (10)</th>
-                      <th>Binary (4-bit)</th>
-                      <th>Octal (8)</th>
-                      <th>Hex (16)</th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
+          <!-- Data Communication Reference Tables -->
+          <div class="card learn-wide-card" style="margin-top:16px;">
+            <h4>Data Communication Quick Reference: Line Coding Comparison</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Scheme</th>
+                    <th>Voltage Levels</th>
+                    <th>DC Component</th>
+                    <th>Self-Sync</th>
+                    <th>Key Feature</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Unipolar NRZ</td><td><code>+V, 0</code></td><td>High</td><td>Poor</td><td>Simplest; not suited for long-distance AC channels</td></tr>
+                  <tr><td>Polar NRZ-L</td><td><code>+V, −V</code></td><td>Moderate</td><td>Poor</td><td>Level directly maps to bit (0=+V, 1=−V)</td></tr>
+                  <tr><td>Polar NRZ-I</td><td><code>+V, −V</code></td><td>Moderate</td><td>Fair</td><td>1 inverts level; 0 holds level</td></tr>
+                  <tr><td>Manchester</td><td><code>+V, −V</code></td><td>None</td><td>Excellent</td><td>Mid-bit transition guarantees clock sync (IEEE 802.3)</td></tr>
+                  <tr><td>Diff. Manchester</td><td><code>+V, −V</code></td><td>None</td><td>Excellent</td><td>Always mid-bit flip; immune to reversed wires</td></tr>
+                  <tr><td>Bipolar-AMI</td><td><code>+V, 0, −V</code></td><td>None</td><td>Fair</td><td>Alternating 1s cancel DC bias</td></tr>
+                </tbody>
+              </table>
             </div>
+          </div>
 
-            <div class="card color-demo-card">
-              <h4>Practical Application: Hex RGB Colors</h4>
-              <p>Every web color combines three 8-bit channels (Red, Green, Blue). Each channel spans <code>0–255</code> in decimal or <code>00–FF</code> in hexadecimal.</p>
-              <div class="color-preview-box" id="colorPreviewBox">
-                <span id="colorPreviewCode">#38BDF8</span>
-              </div>
-              <div class="color-sliders">
-                <label class="slider-row">
-                  <span class="ch-label ch-r">R</span>
-                  <input type="range" id="rgbR" min="0" max="255" value="56" />
-                  <code id="rgbRVal">56 (38₁₆)</code>
-                </label>
-                <label class="slider-row">
-                  <span class="ch-label ch-g">G</span>
-                  <input type="range" id="rgbG" min="0" max="255" value="189" />
-                  <code id="rgbGVal">189 (BD₁₆)</code>
-                </label>
-                <label class="slider-row">
-                  <span class="ch-label ch-b">B</span>
-                  <input type="range" id="rgbB" min="0" max="255" value="248" />
-                  <code id="rgbBVal">248 (F8₁₆)</code>
-                </label>
-              </div>
-              <div class="unix-box">
-                <h5>Practical Application: Unix <code>chmod</code> Octal</h5>
-                <p>Each digit of <code>chmod 755</code> encodes <code>r</code> (4) + <code>w</code> (2) + <code>x</code> (1):</p>
-                <div class="chmod-pills">
-                  <span>Owner <code>7</code> = <code>111</code> (rwx)</span>
-                  <span>Group <code>5</code> = <code>101</code> (r-x)</span>
-                  <span>Other <code>5</code> = <code>101</code> (r-x)</span>
-                </div>
-              </div>
+          <div class="card learn-wide-card">
+            <h4>OSI 7-Layer Model &amp; Where These Labs Apply</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Layer</th><th>Name</th><th>PDU</th><th>Simulator Tool</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Layer 7–5</td><td>Application / Presentation / Session</td><td>Data</td><td>ASCII Text &rarr; Binary/Hex Encoder</td></tr>
+                  <tr><td>Layer 4</td><td>Transport</td><td>Segment</td><td>Internet 1&rsquo;s-Complement Checksum</td></tr>
+                  <tr><td>Layer 3</td><td>Network</td><td>Packet</td><td>IPv4 Dotted-Decimal &harr; 32-Bit Binary</td></tr>
+                  <tr><td>Layer 2</td><td>Data Link</td><td>Frame</td><td>Parity, CRC XOR, Hamming Code, Bit/Byte Stuffing</td></tr>
+                  <tr><td>Layer 1</td><td>Physical</td><td>Bit</td><td>Line Coding SVG Waveforms, Nyquist &amp; Shannon</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -656,8 +839,8 @@
         <section class="view" id="view-quiz" aria-labelledby="quiz-heading">
           <div class="section-heading">
             <div>
-              <h3 id="quiz-heading">Interactive Conversion Quiz</h3>
-              <p>Test your fluency across all four number systems with algorithmically generated questions and instant explanations.</p>
+              <h3 id="quiz-heading">Data Communication Practice Quiz</h3>
+              <p>Test your knowledge of Line Coding, Parity, CRC, Hamming Code, Framing, Nyquist, Shannon, ASCII, and IPv4 with instant explanations.</p>
             </div>
           </div>
 
@@ -665,24 +848,15 @@
           <div class="card quiz-panel" id="quizSetup">
             <div class="quiz-setup-grid">
               <div>
-                <h4>Select Difficulty</h4>
-                <div class="difficulty-grid" role="radiogroup" aria-label="Quiz difficulty">
-                  <button type="button" class="diff-card active" data-difficulty="beginner">
-                    <span class="diff-dot dot-easy"></span>
-                    <strong>Beginner</strong>
-                    <span>Values 0–31 &bull; Fundamentals</span>
-                  </button>
-                  <button type="button" class="diff-card" data-difficulty="intermediate">
-                    <span class="diff-dot dot-med"></span>
-                    <strong>Intermediate</strong>
-                    <span>Values 16–255 &bull; All 12 pairs</span>
-                  </button>
-                  <button type="button" class="diff-card" data-difficulty="advanced">
-                    <span class="diff-dot dot-hard"></span>
-                    <strong>Advanced</strong>
-                    <span>Values 256–4095 &bull; Cross-base</span>
-                  </button>
-                </div>
+                <h4>Topic Focus</h4>
+                <select id="quizTopicSelect" class="select-input" style="margin-bottom:14px;" aria-label="Quiz topic">
+                  <option value="all" selected>All Data Comm Topics (20 questions)</option>
+                  <option value="linecoding">Line Coding &amp; Signals (6 questions)</option>
+                  <option value="errorcontrol">Error Control: Parity / CRC / Hamming (6 questions)</option>
+                  <option value="framing">Framing, ARQ &amp; Capacity (5 questions)</option>
+                  <option value="encoding">ASCII &amp; IPv4 Encoding (3 questions)</option>
+                </select>
+                <p class="quiz-tip">Keyboard tip: press <code>1–4</code> to choose an option and <code>Enter</code> for the next question.</p>
               </div>
 
               <div>
@@ -690,12 +864,11 @@
                 <div class="count-pills" role="radiogroup" aria-label="Number of questions">
                   <button type="button" class="count-pill" data-qcount="5">5</button>
                   <button type="button" class="count-pill active" data-qcount="10">10</button>
-                  <button type="button" class="count-pill" data-qcount="15">15</button>
+                  <button type="button" class="count-pill" data-qcount="20">20</button>
                 </div>
-                <p class="quiz-tip">Keyboard tip: press <code>1–4</code> to choose an option and <code>Enter</code> for the next question.</p>
                 <button type="button" class="btn btn-primary btn-lg quiz-start-btn" id="startQuizBtn">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                  <span>Start Quiz</span>
+                  <span>Start Data Comm Quiz</span>
                 </button>
               </div>
             </div>
@@ -759,12 +932,12 @@
           </div>
         </section>
 
-        <!-- ======================== CONVERSION HISTORY ======================== -->
+        <!-- ======================== LAB ACTIVITY HISTORY ======================== -->
         <section class="view" id="view-history" aria-labelledby="history-heading">
           <div class="section-heading">
             <div>
-              <h3 id="history-heading">Conversion History</h3>
-              <p>Automatically persisted in browser <code>localStorage</code> so your past conversions remain available after refreshing.</p>
+              <h3 id="history-heading">Lab Activity History</h3>
+              <p>Automatically logs your <strong>Line Coding</strong>, <strong>Error Control</strong>, <strong>Framing</strong>, and <strong>ASCII / IPv4</strong> runs in browser <code>localStorage</code>.</p>
             </div>
             <div class="history-top-actions">
               <button type="button" class="btn btn-danger-outline btn-sm" id="clearHistoryBtn" disabled>
@@ -774,9 +947,9 @@
             </div>
           </div>
 
-          <!-- Inline Confirmation Bar (replaces window.confirm) -->
+          <!-- Inline Confirmation Bar -->
           <div class="confirm-bar" id="clearHistoryConfirm" hidden role="alert">
-            <span>Delete <strong>all</strong> saved conversion records? This action cannot be undone.</span>
+            <span>Delete <strong>all</strong> saved lab activity records? This action cannot be undone.</span>
             <div class="confirm-bar-actions">
               <button type="button" class="btn btn-ghost btn-sm" id="cancelClearHistoryBtn">Cancel</button>
               <button type="button" class="btn btn-danger btn-sm" id="confirmClearHistoryBtn">Yes, Clear All</button>
@@ -786,14 +959,14 @@
           <div class="card history-toolbar">
             <div class="search-input-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="text" id="historySearch" class="search-input" placeholder="Search input or result value…" aria-label="Search conversion history" />
+              <input type="text" id="historySearch" class="search-input" placeholder="Search bit stream, output, or module…" aria-label="Search lab history" />
             </div>
-            <select id="historyBaseFilter" class="select-input select-sm" aria-label="Filter by base">
-              <option value="all">All bases</option>
-              <option value="2">Involves Binary (2)</option>
-              <option value="10">Involves Decimal (10)</option>
-              <option value="8">Involves Octal (8)</option>
-              <option value="16">Involves Hexadecimal (16)</option>
+            <select id="historyBaseFilter" class="select-input select-sm" aria-label="Filter by module">
+              <option value="all">All modules</option>
+              <option value="Line Coding">Line Coding</option>
+              <option value="Error Lab">Error Lab (CRC / Hamming / Parity / Checksum)</option>
+              <option value="Framing">Framing (Bit / Byte Stuffing)</option>
+              <option value="Encoding">Encoding (ASCII / IPv4 / Base)</option>
             </select>
             <span class="history-stats" id="historyStats">0 records</span>
           </div>
@@ -803,8 +976,8 @@
               <table class="data-table history-table">
                 <thead>
                   <tr>
+                    <th>Module</th>
                     <th>Input</th>
-                    <th>Conversion</th>
                     <th>Result</th>
                     <th>Date &amp; Time</th>
                     <th class="col-actions">Actions</th>
@@ -817,83 +990,9 @@
               <div class="empty-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
               </div>
-              <h4>No conversion history yet</h4>
-              <p>Successful conversions you run in the simulator will appear here automatically.</p>
-              <button type="button" class="btn btn-primary btn-sm" data-goto="simulator">Open Converter</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ======================== ABOUT PROJECT ======================== -->
-        <section class="view" id="view-about" aria-labelledby="about-heading">
-          <div class="section-heading">
-            <div>
-              <h3 id="about-heading">About This Project</h3>
-              <p>Academic software engineering overview, architecture details, and developer information.</p>
-            </div>
-          </div>
-
-          <div class="about-grid">
-            <div class="card about-card">
-              <h4>Project Overview</h4>
-              <p><strong>Number System Conversion &amp; Visualization Simulator</strong> is a lightweight, zero-dependency educational web application designed to help computer science students master radix conversions between Binary (Base 2), Decimal (Base 10), Octal (Base 8), and Hexadecimal (Base 16).</p>
-              <p>Unlike ordinary calculators that only print an answer, this simulator reveals the underlying mathematical process — repeated division remainders, positional weight expansion, and direct 3-bit / 4-bit grouping — alongside interactive bit toggling and self-assessment quizzes.</p>
-              <div class="tech-pills">
-                <span class="tech-pill">HTML5</span>
-                <span class="tech-pill">CSS3 Grid &amp; Flex</span>
-                <span class="tech-pill">Vanilla JavaScript</span>
-                <span class="tech-pill">BigInt API</span>
-                <span class="tech-pill">LocalStorage</span>
-              </div>
-            </div>
-
-            <div class="card about-card">
-              <h4>Key Engineering Highlights</h4>
-              <ul class="clean-list">
-                <li><strong>Exact BigInt Arithmetic:</strong> Handles arbitrarily large integers without IEEE-754 precision loss.</li>
-                <li><strong>Strict Input Validation:</strong> Detects invalid digits, fractional points, and negative signs with clear guidance.</li>
-                <li><strong>Modular Architecture:</strong> Clean separation across <code>converter.js</code>, <code>quiz.js</code>, <code>history.js</code>, and <code>main.js</code>.</li>
-                <li><strong>100% Client-Side:</strong> Runs locally via <code>index.html</code> with no backend, database, build step, or paid APIs.</li>
-                <li><strong>Accessible &amp; Responsive:</strong> Keyboard navigation, ARIA live feedback, dark/light themes, and mobile layout.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Developer Information -->
-          <div class="card developer-card">
-            <div class="dev-avatar" aria-hidden="true">RA</div>
-            <div class="dev-details">
-              <div class="dev-header">
-                <h4>Developer Information</h4>
-                <span class="badge-soft">Author</span>
-              </div>
-              <p class="dev-subtitle">Academic project submission details &mdash; Green University of Bangladesh.</p>
-              <div class="dev-meta-grid">
-                <div>
-                  <span class="meta-label">Student Name</span>
-                  <strong>MD RASHEL ALI</strong>
-                </div>
-                <div>
-                  <span class="meta-label">Student ID / Roll</span>
-                  <strong>221002471</strong>
-                </div>
-                <div>
-                  <span class="meta-label">Department &amp; University</span>
-                  <strong>Department of Computer Science and Engineering, Green University of Bangladesh</strong>
-                </div>
-                <div>
-                  <span class="meta-label">Course &amp; Supervisor</span>
-                  <strong>Computer Architecture &bull; Md. Sabbir Hosen Mamun</strong>
-                </div>
-                <div>
-                  <span class="meta-label">Email</span>
-                  <strong><a href="mailto:221002471@student.green.ac.bd" style="color: var(--accent); text-decoration: none;">221002471@student.green.ac.bd</a></strong>
-                </div>
-                <div>
-                  <span class="meta-label">GitHub / Repository</span>
-                  <strong><a href="https://github.com/rashel471/NUMBER-SYSTEM-CONVERSION-VISUALIZATION-SIMULATOR" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none;">github.com/rashel471/NUMBER-SYSTEM-CONVERSION-VISUALIZATION-SIMULATOR</a></strong>
-                </div>
-              </div>
+              <h4>No lab activity yet</h4>
+              <p>Run Line Coding, CRC, Hamming, Framing, ASCII, or IPv4 tools and they will appear here automatically.</p>
+              <button type="button" class="btn btn-primary btn-sm" data-goto="linecoding">Open Line Coding</button>
             </div>
           </div>
         </section>
@@ -907,6 +1006,9 @@
 
   <!-- Classic scripts so the app works directly via file:// without CORS errors -->
   <script src="js/converter.js"></script>
+  <script src="js/linecoding.js"></script>
+  <script src="js/errorcontrol.js"></script>
+  <script src="js/framing.js"></script>
   <script src="js/history.js"></script>
   <script src="js/quiz.js"></script>
   <script src="js/main.js"></script>

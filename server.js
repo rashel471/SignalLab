@@ -1,5 +1,5 @@
 /**
- * Simple zero-dependency local static server for RadixLab.
+ * Simple zero-dependency local static server for SignalLab.
  * Runs with: npm run dev  OR  node server.js  OR  start.bat
  */
 const http = require("http");
@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { exec } = require("child_process");
 
-const PORT = Number(process.env.PORT) || 8000;
+const PORT = Number(process.env.PORT) || 5173;
 const ROOT = __dirname;
 const AUTO_OPEN = process.argv.includes("--open");
 

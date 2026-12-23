@@ -1,12 +1,15 @@
 /**
  * ============================================================================
- * RadixLab — Main Application Controller (main.js)
+ * SignalLab — Main Application Controller (main.js)
  * ============================================================================
  */
 (function () {
   "use strict";
 
   const NC = window.NumberConverter;
+  const LC = window.LineCoding;
+  const EC = window.ErrorControl;
+  const FL = window.FramingLab;
   const HM = window.HistoryManager;
   const QM = window.QuizManager;
 
@@ -17,27 +20,35 @@
   const SECTION_META = {
     home: {
       title: "Dashboard",
-      subtitle: "Explore Binary, Decimal, Octal & Hexadecimal systems"
+      subtitle: "Data Communication, Signal Encoding, Error Control & Radix Lab"
     },
     simulator: {
-      title: "Conversion Simulator",
-      subtitle: "All 12 directed conversions with BigInt precision & step-by-step proofs"
+      title: "Data Encoding",
+      subtitle: "ASCII text bytes, IPv4 32-bit breakdown & optional binary conversion"
+    },
+    linecoding: {
+      title: "Line Coding Lab",
+      subtitle: "Interactive SVG waveforms for NRZ-L, NRZ-I, RZ, Manchester & Bipolar-AMI"
+    },
+    errorlab: {
+      title: "Error Control Lab",
+      subtitle: "Parity, Checksum, CRC modulo-2 XOR division & Hamming Code correction"
+    },
+    framing: {
+      title: "Framing & Capacity",
+      subtitle: "HDLC Bit/Byte stuffing plus Nyquist & Shannon channel rate calculators"
     },
     learn: {
       title: "Learning Center",
-      subtitle: "Understand positional weights, radix rules & CS applications"
+      subtitle: "Physical signaling, Error Control, Framing, Capacity & OSI layers"
     },
     quiz: {
       title: "Practice Quiz",
-      subtitle: "Randomized challenges across Beginner, Intermediate & Advanced tiers"
+      subtitle: "20 curated Data Communication questions with instant explanations"
     },
     history: {
-      title: "Conversion History",
-      subtitle: "Persistent localStorage log of your previous conversions"
-    },
-    about: {
-      title: "About Project",
-      subtitle: "Software architecture, documentation & developer information"
+      title: "Lab Activity History",
+      subtitle: "Persistent localStorage log of your Data Communication lab runs"
     }
   };
 
@@ -48,8 +59,18 @@
     showAllSteps: false,
     quizDifficulty: "beginner",
     quizCount: 10,
+    quizTopic: "all",
     quizSession: null,
-    bitWidth: 8
+    bitWidth: 8,
+    lcInitialLevel: 1,
+    crcSender: null,
+    crcReceivedBits: "",
+    hammingEncoded: null,
+    hammingReceivedBits: "",
+    parityEncoded: null,
+    parityReceivedBits: "",
+    checksumResult: null,
+    checksumFlipBit: false
   };
 
   function $(id) {
@@ -269,7 +290,12 @@
     $("allBase16").textContent = result.allBases[16];
 
     if (saveToHistory) {
-      const saved = HM.add(result);
+      const saved = HM.add({
+        module: "Encoding",
+        route: NC.getBaseMeta(src).short + " → " + NC.getBaseMeta(dst).short,
+        input: result.normalizedInput,
+        result: result.result
+      });
       updateHistoryCounters();
       $("savedIndicator").textContent = saved.added ? "Saved to history" : "Already in history";
       window.setTimeout(() => {
@@ -560,7 +586,7 @@
   }
 
   function startQuiz() {
-    state.quizSession = QM.createSession(state.quizDifficulty, state.quizCount);
+    state.quizSession = QM.createSession(state.quizCount, state.quizTopic);
     showQuizScreen("active");
     renderCurrentQuestion();
   }
@@ -568,18 +594,16 @@
   function renderCurrentQuestion() {
     const s = state.quizSession;
     const q = s.questions[s.currentIndex];
-    const srcMeta = NC.getBaseMeta(q.sourceBase);
-    const dstMeta = NC.getBaseMeta(q.targetBase);
     const pct = Math.round(((s.currentIndex) / s.questions.length) * 100);
 
     $("quizProgressLabel").textContent = "Question " + (s.currentIndex + 1) + " of " + s.questions.length;
-    $("quizDiffBadge").textContent = s.difficultyLabel;
+    $("quizDiffBadge").textContent = q.topicLabel;
     $("quizLiveScore").textContent = String(s.score);
     $("quizStreak").textContent = String(s.streak);
     $("quizProgressFill").style.width = pct + "%";
 
-    $("quizRoute").innerHTML = badgeHtml(q.sourceBase) + arrowSvg() + badgeHtml(q.targetBase);
-    $("quizPrompt").innerHTML = "Convert <code>" + escapeHtml(q.inputStr) + "</code> from <strong>" + srcMeta.name + "</strong> to <strong>" + dstMeta.name + "</strong>";
+    $("quizRoute").innerHTML = '<span class="badge-soft">' + escapeHtml(q.topicLabel) + "</span>";
+    $("quizPrompt").innerHTML = q.promptHtml;
 
     $("quizOptions").innerHTML = q.options.map((opt, idx) =>
       '<button type="button" class="quiz-opt" data-option="' + escapeHtml(opt) + '">' +
@@ -617,8 +641,8 @@
     fb.hidden = false;
     fb.classList.add(q.isCorrect ? "is-correct" : "is-wrong");
     $("quizFeedbackHeadline").textContent = q.isCorrect
-      ? "Correct! " + q.inputStr + " (" + NC.getBaseMeta(q.sourceBase).short + ") = " + q.correctAnswer + " (" + NC.getBaseMeta(q.targetBase).short + ")"
-      : "Not quite — the correct answer is " + q.correctAnswer + " (" + NC.getBaseMeta(q.targetBase).short + ").";
+      ? "Correct! Answer: " + q.correctAnswer
+      : "Not quite — the correct answer is " + q.correctAnswer + ".";
     $("quizFeedbackExplanation").textContent = q.explanation;
 
     const nextBtn = $("nextQuestionBtn");
@@ -650,11 +674,9 @@
     }
 
     $("quizReviewList").innerHTML = s.questions.map((q) => {
-      const srcShort = NC.getBaseMeta(q.sourceBase).short;
-      const dstShort = NC.getBaseMeta(q.targetBase).short;
       return (
         '<div class="review-item ' + (q.isCorrect ? "ok" : "no") + '">' +
-        "<span>Q" + q.index + ": <code>" + escapeHtml(q.inputStr) + "</code> " + srcShort + " &rarr; " + dstShort + "</span>" +
+        "<span>Q" + q.index + ": " + escapeHtml(q.reviewLabel) + "</span>" +
         "<span>" +
         (q.isCorrect
           ? "Your answer: <code>" + escapeHtml(q.selectedAnswer) + "</code>"
@@ -690,10 +712,10 @@
     if (filtered.length === 0) {
       tableWrap.hidden = true;
       emptyState.hidden = false;
-      emptyState.querySelector("h4").textContent = total === 0 ? "No conversion history yet" : "No matching records";
+      emptyState.querySelector("h4").textContent = total === 0 ? "No lab activity yet" : "No matching records";
       emptyState.querySelector("p").textContent = total === 0
-        ? "Successful conversions you run in the simulator will appear here automatically."
-        : "Try clearing the search query or changing the base filter.";
+        ? "Run Line Coding, CRC, Hamming, Framing, ASCII, or IPv4 tools and they will appear here automatically."
+        : "Try clearing the search query or changing the module filter.";
       return;
     }
 
@@ -701,17 +723,17 @@
     emptyState.hidden = true;
 
     tbody.innerHTML = filtered.map((item) => {
+      const modLabel = item.module || "Encoding";
+      const routeLabel = item.route || modLabel;
+      const inVal = item.input || item.normalizedInput || "";
       return (
         "<tr>" +
-        '<td><span class="history-val" title="' + escapeHtml(item.normalizedInput) + '">' + escapeHtml(item.normalizedInput) + "</span></td>" +
-        '<td><span class="history-route">' + badgeHtml(item.sourceBase) + arrowSvg() + badgeHtml(item.targetBase) + "</span></td>" +
+        '<td><span class="badge-soft" title="' + escapeHtml(routeLabel) + '">' + escapeHtml(routeLabel) + "</span></td>" +
+        '<td><span class="history-val" title="' + escapeHtml(inVal) + '">' + escapeHtml(inVal) + "</span></td>" +
         '<td><span class="history-val" title="' + escapeHtml(item.result) + '">' + escapeHtml(item.result) + "</span></td>" +
         '<td class="history-time">' + escapeHtml(HM.formatTimestamp(item.timestamp)) + "</td>" +
         '<td class="col-actions">' +
         '<div class="row-actions">' +
-        '<button type="button" class="action-icon-btn" data-hist-action="load" data-hist-id="' + escapeHtml(item.id) + '" title="Load into Simulator" aria-label="Load into Simulator">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>' +
-        "</button>" +
         '<button type="button" class="action-icon-btn" data-hist-action="copy" data-hist-id="' + escapeHtml(item.id) + '" title="Copy result" aria-label="Copy result">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
         "</button>" +
@@ -723,6 +745,314 @@
         "</tr>"
       );
     }).join("");
+  }
+
+  /* --------------------------------------------------------------------------
+   * Data Communication Labs: ASCII, IPv4, Line Coding, Error Lab, Framing
+   * -------------------------------------------------------------------------- */
+  function setSimMode(mode) {
+    document.querySelectorAll("[data-sim-mode]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.simMode === mode);
+    });
+    $("simModeBases").hidden = mode !== "bases";
+    $("simModeAscii").hidden = mode !== "ascii";
+    $("simModeIpv4").hidden = mode !== "ipv4";
+  }
+
+  function renderAscii() {
+    const res = NC.convertAscii($("asciiInput").value);
+    const errEl = $("asciiError");
+    if (!res.ok) {
+      errEl.textContent = res.error;
+      errEl.hidden = false;
+      $("asciiResultWrap").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    const rows = res.chars.map((c) =>
+      "<tr><td><code>" + escapeHtml(c.char) + "</code></td><td>" + c.decimal + "</td><td><code>" + c.binary + "</code></td><td><code>" + c.hex + "</code></td></tr>"
+    ).join("");
+    $("asciiResultWrap").innerHTML =
+      '<div class="total-banner">Binary stream: <strong>' + escapeHtml(res.binarySpaced) + "</strong></div>" +
+      '<div class="total-banner">Hex bytes: <strong>' + escapeHtml(res.hexSpaced) + "</strong></div>" +
+      '<div class="table-wrap"><table class="data-table"><thead><tr><th>Char</th><th>Decimal</th><th>8-bit Binary</th><th>Hex</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+
+  function renderIpv4() {
+    const res = NC.convertIpv4($("ipv4Input").value);
+    const errEl = $("ipv4Error");
+    if (!res.ok) {
+      errEl.textContent = res.error;
+      errEl.hidden = false;
+      $("ipv4ResultWrap").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    const tiles = res.octets.map((o, i) =>
+      '<div class="group-tile"><div class="group-from">Octet ' + (i + 1) + ": " + o.decimal + '</div><div class="group-arrow">&darr;</div><div class="group-to">' + o.binary + '</div><div class="group-note">Hex: ' + o.hex + "</div></div>"
+    ).join("");
+    $("ipv4ResultWrap").innerHTML =
+      '<div class="total-banner">32-bit Binary: <strong>' + escapeHtml(res.binaryDotted) + "</strong></div>" +
+      '<div class="grouping-grid">' + tiles + "</div>" +
+      '<div class="stats-grid" style="margin-top:4px;">' +
+      '<div class="stat-card"><div class="stat-label">Hex (32-bit)</div><code style="font-size:0.95rem;">' + res.hexCompact + "</code></div>" +
+      '<div class="stat-card"><div class="stat-label">Class</div><strong>Class ' + res.ipClass + "</strong></div>" +
+      '<div class="stat-card"><div class="stat-label">Default Mask</div><code>' + res.defaultMask + "</code></div>" +
+      '<div class="stat-card"><div class="stat-label">Address Scope</div><strong>' + res.scope + "</strong></div>" +
+      "</div>";
+  }
+
+  function renderLineCoding() {
+    const check = LC.validateBits($("lcBitInput").value);
+    const errEl = $("lcError");
+    if (!check.valid) {
+      errEl.textContent = check.error;
+      errEl.hidden = false;
+      $("lcWaveformsWrap").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    const primary = $("lcSchemeSelect").value;
+    const compare = $("lcCompareSelect").value;
+    const list = [primary];
+    if (compare !== "none" && compare !== primary) list.push(compare);
+
+    $("lcWaveformsWrap").innerHTML = list.map((schemeId) => {
+      const rendered = LC.renderSvg(check.bits, schemeId, { initialLevel: state.lcInitialLevel });
+      const s = rendered.scheme;
+      return (
+        '<div class="waveform-card">' +
+        '<div class="card-header-row" style="margin-bottom:4px;">' +
+        "<div><h4>" + escapeHtml(s.name) + "</h4><p>" + escapeHtml(s.rule) + "</p></div>" +
+        '<span class="badge-soft">' + check.bits.length + " bits</span>" +
+        "</div>" +
+        '<div class="waveform-meta-grid">' +
+        '<span class="badge-soft">DC Component: ' + escapeHtml(s.dcComponent) + "</span>" +
+        '<span class="badge-soft">Self-Sync: ' + escapeHtml(s.selfSync) + "</span>" +
+        "</div>" +
+        '<div class="wf-scroll">' + rendered.svg + "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function setErrorLabTab(tab) {
+    document.querySelectorAll("[data-err-tab]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.errTab === tab);
+    });
+    $("errPanelCrc").hidden = tab !== "crc";
+    $("errPanelHamming").hidden = tab !== "hamming";
+    $("errPanelParity").hidden = tab !== "parity";
+    $("errPanelChecksum").hidden = tab !== "checksum";
+  }
+
+  function renderCrc(resetNoise) {
+    const res = EC.computeCRC($("crcDataInput").value, $("crcDivInput").value);
+    const errEl = $("crcError");
+    if (!res.ok) {
+      errEl.textContent = res.error;
+      errEl.hidden = false;
+      $("crcOutput").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    state.crcSender = res;
+    if (resetNoise || state.crcReceivedBits.length !== res.codeword.length) {
+      state.crcReceivedBits = res.codeword;
+    }
+
+    const rx = EC.verifyCRC(state.crcReceivedBits, res.divisor);
+    const senderSteps = res.steps.slice(0, 18).map((s) =>
+      '<div class="xor-row"><span>Step ' + s.step + " (offset " + s.offset + "): <code>" + s.windowBefore + "</code> &oplus; <code>" + s.xorPattern + "</code></span><strong>&rarr; " + s.resultWindow + "</strong></div>"
+    ).join("") + (res.steps.length > 18 ? '<div class="xor-row"><span>… ' + res.steps.length + " total steps</span></div>" : "");
+
+    const bitButtons = state.crcReceivedBits.split("").map((b, i) => {
+      const flipped = b !== res.codeword[i];
+      const isRem = i >= res.data.length;
+      return '<button type="button" class="flip-bit' + (isRem ? " is-parity" : "") + (flipped ? " is-flipped" : "") + '" data-crc-flip="' + i + '" title="Click to flip bit ' + (i + 1) + '"><strong>' + b + "</strong><small>" + (isRem ? "R" : "D") + (i + 1) + "</small></button>";
+    }).join("");
+
+    $("crcOutput").innerHTML =
+      '<div class="step-note">Appended <strong>' + res.zerosToAppend + " zeros</strong> &rarr; Dividend: <code>" + res.paddedDividend + "</code> &bull; Remainder: <code>" + res.remainder + "</code></div>" +
+      '<div class="total-banner">Transmitted Codeword (Data + CRC): <strong>' + res.codeword + "</strong></div>" +
+      '<div class="xor-steps-box">' + senderSteps + "</div>" +
+      '<div><div class="card-header-row" style="margin-bottom:4px;"><div><h4>Simulated Channel (Click any bit to flip / inject noise)</h4></div><button type="button" class="btn btn-ghost btn-sm" id="crcResetNoiseBtn">Reset Noise</button></div>' +
+      '<div class="bit-flip-strip">' + bitButtons + "</div></div>" +
+      '<div class="status-banner ' + (rx.valid ? "ok" : "err") + '">' +
+      (rx.valid
+        ? "Receiver Check PASSED — Modulo-2 Remainder = " + rx.remainder + " (no error detected)."
+        : "ERROR DETECTED — Receiver Remainder = " + rx.remainder + " (non-zero!).") +
+      "</div>";
+  }
+
+  function renderHamming(resetNoise) {
+    const res = EC.encodeHamming($("hammingDataInput").value);
+    const errEl = $("hammingError");
+    if (!res.ok) {
+      errEl.textContent = res.error;
+      errEl.hidden = false;
+      $("hammingOutput").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    state.hammingEncoded = res;
+    if (resetNoise || state.hammingReceivedBits.length !== res.codeword.length) {
+      state.hammingReceivedBits = res.codeword;
+    }
+
+    const dec = EC.decodeHamming(state.hammingReceivedBits);
+    const pSummary = res.parityChecks.map((p) =>
+      '<div class="xor-row"><span><strong>P' + p.parityPos + "</strong> covers positions [" + p.coveredPositions.join(", ") + "] (" + p.dataOnes + " data ones)</span><strong>P" + p.parityPos + " = " + p.parityBit + "</strong></div>"
+    ).join("");
+
+    const bitButtons = state.hammingReceivedBits.split("").map((b, i) => {
+      const flipped = b !== res.codeword[i];
+      const isP = res.roles[i] === "parity";
+      return '<button type="button" class="flip-bit' + (isP ? " is-parity" : "") + (flipped ? " is-flipped" : "") + '" data-ham-flip="' + i + '" title="Flip position ' + (i + 1) + '"><strong>' + b + "</strong><small>" + (isP ? "P" : "D") + (i + 1) + "</small></button>";
+    }).join("");
+
+    let banner = "";
+    if (!dec.errorDetected) {
+      banner = '<div class="status-banner ok">Syndrome = ' + dec.syndromeBits + " (0) — Clean frame! Extracted data: <strong>" + dec.extractedData + "</strong></div>";
+    } else if (dec.outOfRange) {
+      banner = '<div class="status-banner err">Syndrome = ' + dec.syndromeBits + " (" + dec.syndrome + ") — Multiple-bit error detected beyond codeword length.</div>";
+    } else {
+      banner = '<div class="status-banner err">Syndrome = ' + dec.syndromeBits + " (<strong>Position " + dec.syndrome + "</strong>) — Error located &amp; auto-corrected! Fixed codeword: <strong>" + dec.correctedCodeword + "</strong> &rarr; Data: <strong>" + dec.extractedData + "</strong></div>";
+    }
+
+    $("hammingOutput").innerHTML =
+      '<div class="total-banner">Hamming(' + res.totalLen + "," + res.m + ") Codeword (<strong>" + res.r + " parity bits</strong>): <strong>" + res.codeword + "</strong></div>" +
+      '<div class="xor-steps-box">' + pSummary + "</div>" +
+      '<div><div class="card-header-row" style="margin-bottom:4px;"><div><h4>Received Frame (Click any bit to inject error)</h4></div><button type="button" class="btn btn-ghost btn-sm" id="hamResetNoiseBtn">Reset Noise</button></div>' +
+      '<div class="bit-flip-strip">' + bitButtons + "</div></div>" +
+      banner;
+  }
+
+  function renderParity(resetNoise) {
+    const res = EC.computeParity($("parityDataInput").value, $("parityModeSelect").value);
+    const errEl = $("parityError");
+    if (!res.ok) {
+      errEl.textContent = res.error;
+      errEl.hidden = false;
+      $("parityOutput").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    state.parityEncoded = res;
+    if (resetNoise || state.parityReceivedBits.length !== res.codeword.length) {
+      state.parityReceivedBits = res.codeword;
+    }
+    const rx = EC.verifyParity(state.parityReceivedBits, res.mode);
+    const bitButtons = state.parityReceivedBits.split("").map((b, i) => {
+      const flipped = b !== res.codeword[i];
+      const isP = i === res.dataBits.length;
+      return '<button type="button" class="flip-bit' + (isP ? " is-parity" : "") + (flipped ? " is-flipped" : "") + '" data-par-flip="' + i + '"><strong>' + b + "</strong><small>" + (isP ? "PAR" : "D" + (i + 1)) + "</small></button>";
+    }).join("");
+
+    $("parityOutput").innerHTML =
+      '<div class="total-banner">Ones in data: ' + res.onesCount + " &bull; Appended " + res.mode + " parity bit: <strong>" + res.parityBit + "</strong> &rarr; Frame: <strong>" + res.codeword + "</strong></div>" +
+      '<div><div class="card-header-row" style="margin-bottom:4px;"><div><h4>Click 1 bit (detected) or 2 bits (missed!)</h4></div><button type="button" class="btn btn-ghost btn-sm" id="parResetNoiseBtn">Reset</button></div><div class="bit-flip-strip">' + bitButtons + "</div></div>" +
+      '<div class="status-banner ' + (rx.valid ? "ok" : "err") + '">' + escapeHtml(rx.note) + "</div>";
+  }
+
+  function renderChecksum() {
+    const res = EC.computeChecksum($("checksumInput").value);
+    const errEl = $("checksumError");
+    if (!res.ok) {
+      errEl.textContent = res.error;
+      errEl.hidden = false;
+      $("checksumOutput").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    state.checksumResult = res;
+
+    const txBytes = res.transmitted.slice();
+    if (state.checksumFlipBit) {
+      const first = txBytes[0].split("");
+      first[first.length - 1] = first[first.length - 1] === "0" ? "1" : "0";
+      txBytes[0] = first.join("");
+    }
+    const rx = EC.verifyChecksum(txBytes);
+
+    const stepsHtml = res.senderSteps.map((s) =>
+      '<div class="xor-row"><span>' + escapeHtml(s.label) + (s.carry ? " (carry " + s.carry + " wrapped)" : "") + "</span><strong>" + s.wrappedBinary + " (" + s.decimal + ")</strong></div>"
+    ).join("");
+
+    $("checksumOutput").innerHTML =
+      '<div class="xor-steps-box">' + stepsHtml + "</div>" +
+      '<div class="total-banner">1&rsquo;s Complement Checksum: <strong>' + res.checksum + "</strong></div>" +
+      '<div class="inline-form-row"><button type="button" class="btn btn-secondary btn-sm" id="checksumToggleNoiseBtn">' + (state.checksumFlipBit ? "Remove Noise from Byte 1" : "Inject 1-Bit Noise into Byte 1") + "</button></div>" +
+      '<div class="status-banner ' + (rx.valid ? "ok" : "err") + '">' +
+      (rx.valid
+        ? "Receiver Check PASSED — Sum = " + rx.receiverSum + " → Complement = " + rx.finalComplement + "."
+        : "ERROR DETECTED — Sum = " + rx.receiverSum + " → Complement = " + rx.finalComplement + " (non-zero!).") +
+      "</div>";
+  }
+
+  function renderBitStuffing() {
+    const res = FL.bitStuff($("bitStuffInput").value);
+    const errEl = $("bitStuffError");
+    if (!res.ok) {
+      errEl.textContent = res.error;
+      errEl.hidden = false;
+      $("bitStuffOutput").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    const strip = res.tokens.map((t) =>
+      '<span class="flip-bit' + (t.stuffed ? " is-stuffed" : "") + '" style="min-width:28px;padding:6px 4px;"><strong>' + t.bit + "</strong><small>" + (t.stuffed ? "S" : "&nbsp;") + "</small></span>"
+    ).join("");
+    $("bitStuffOutput").innerHTML =
+      '<div class="step-note">Stuffed <strong>' + res.stuffedCount + " zero(s)</strong> (highlighted amber). Flag: <code>" + res.flag + "</code></div>" +
+      '<div class="bit-flip-strip">' + strip + "</div>" +
+      '<div class="total-banner">Full HDLC Frame: <strong>' + res.flag + " " + res.stuffedPayload + " " + res.flag + "</strong></div>" +
+      '<div class="capacity-steps">Destuffed recovery check: <code>' + res.destuffedPayload + "</code> (" + (res.destuffedPayload === res.original ? "EXACT MATCH" : "MISMATCH") + ")</div>";
+  }
+
+  function renderByteStuffing() {
+    const res = FL.byteStuff($("byteStuffInput").value, "FLAG", "ESC");
+    const errEl = $("byteStuffError");
+    if (!res.ok) {
+      errEl.textContent = res.error;
+      errEl.hidden = false;
+      $("byteStuffOutput").innerHTML = "";
+      return;
+    }
+    errEl.hidden = true;
+    const toks = res.frame.map((t) =>
+      '<span class="frame-tok tok-' + t.role + '">' + escapeHtml(t.token) + "</span>"
+    ).join("");
+    $("byteStuffOutput").innerHTML =
+      '<div class="step-note">Inserted <strong>' + res.escapedCount + " ESC token(s)</strong> before conflicting payload bytes.</div>" +
+      '<div class="token-strip">' + toks + "</div>" +
+      '<div class="capacity-steps">Destuffed recovery: <code>' + escapeHtml(res.recovered) + "</code></div>";
+  }
+
+  function renderCapacities() {
+    const nyq = FL.computeNyquist($("nyqBandwidth").value, $("nyqLevels").value);
+    $("nyqOutput").innerHTML = nyq.ok
+      ? '<div class="capacity-result"><div class="cap-val">' + nyq.formatted + '</div></div><div class="capacity-steps">' + nyq.steps.map(escapeHtml).join("<br/>") + "</div>"
+      : '<div class="input-feedback error-box">' + escapeHtml(nyq.error) + "</div>";
+
+    const shan = FL.computeShannon($("shanBandwidth").value, $("shanSnr").value, $("shanUnit").value === "db");
+    $("shanOutput").innerHTML = shan.ok
+      ? '<div class="capacity-result"><div class="cap-val">' + shan.formatted + '</div></div><div class="capacity-steps">' + shan.steps.map(escapeHtml).join("<br/>") + "</div>"
+      : '<div class="input-feedback error-box">' + escapeHtml(shan.error) + "</div>";
+  }
+
+  function sendBitsToLineCoding(bits) {
+    const clean = bits.slice(0, 32);
+    $("lcBitInput").value = clean;
+    navigateTo("linecoding");
+    renderLineCoding();
+  }
+
+  function sendBitsToCrc(bits) {
+    $("crcDataInput").value = bits.slice(0, 32);
+    setErrorLabTab("crc");
+    navigateTo("errorlab");
+    renderCrc(true);
   }
 
   function bindEvents() {
@@ -869,15 +1199,7 @@
       }
     });
 
-    document.querySelector("#digitRefTable tbody").addEventListener("click", (e) => {
-      const row = e.target.closest("tr[data-ref-dec]");
-      if (!row) return;
-      loadPreset(10, 2, row.dataset.refDec);
-    });
-
-    ["rgbR", "rgbG", "rgbB"].forEach((id) => {
-      $(id).addEventListener("input", updateRgbDemo);
-    });
+    // Legacy base-only Learning Center widget listeners removed
 
     document.querySelectorAll(".diff-card").forEach((card) => {
       card.addEventListener("click", () => {
@@ -891,6 +1213,159 @@
         state.quizCount = Number(pill.dataset.qcount);
         document.querySelectorAll(".count-pill").forEach((p) => p.classList.toggle("active", p === pill));
       });
+    });
+
+    $("quizTopicSelect").addEventListener("change", (e) => {
+      state.quizTopic = e.target.value;
+    });
+
+    // Simulator mode tabs (Bases / ASCII / IPv4)
+    document.querySelectorAll("[data-sim-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => setSimMode(btn.dataset.simMode));
+    });
+    $("asciiConvertBtn").addEventListener("click", () => {
+      renderAscii();
+      const res = NC.convertAscii($("asciiInput").value);
+      if (res.ok) { HM.add({ module: "Encoding", route: "ASCII", input: res.text, result: res.hexSpaced }); updateHistoryCounters(); }
+    });
+    $("asciiInput").addEventListener("input", renderAscii);
+    $("ipv4ConvertBtn").addEventListener("click", () => {
+      renderIpv4();
+      const res = NC.convertIpv4($("ipv4Input").value);
+      if (res.ok) { HM.add({ module: "Encoding", route: "IPv4", input: res.ip, result: res.binaryDotted }); updateHistoryCounters(); }
+    });
+    document.querySelectorAll("[data-ipv4]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("ipv4Input").value = btn.dataset.ipv4;
+        renderIpv4();
+      });
+    });
+
+    // Cross-module quick send buttons
+    $("sendBitsToLineBtn").addEventListener("click", () => {
+      if (state.lastConversion) sendBitsToLineCoding(state.lastConversion.allBases[2]);
+    });
+    $("sendBitsToCrcBtn").addEventListener("click", () => {
+      if (state.lastConversion) sendBitsToCrc(state.lastConversion.allBases[2]);
+    });
+    $("asciiSendToWaveBtn").addEventListener("click", () => {
+      const res = NC.convertAscii($("asciiInput").value);
+      if (res.ok) sendBitsToLineCoding(res.binaryStream.slice(0, 32));
+    });
+    $("ipv4SendToWaveBtn").addEventListener("click", () => {
+      const res = NC.convertIpv4($("ipv4Input").value);
+      if (res.ok) sendBitsToLineCoding(res.octets[0].binary);
+    });
+
+    // Line Coding events
+    ["lcBitInput", "lcSchemeSelect", "lcCompareSelect"].forEach((id) => {
+      $(id).addEventListener("input", renderLineCoding);
+      $(id).addEventListener("change", renderLineCoding);
+    });
+    document.querySelectorAll("[data-lc-bits]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("lcBitInput").value = btn.dataset.lcBits;
+        renderLineCoding();
+      });
+    });
+    $("lcInitToggleBtn").addEventListener("click", () => {
+      state.lcInitialLevel = state.lcInitialLevel === 1 ? -1 : 1;
+      $("lcInitToggleBtn").textContent = "Initial Level: " + (state.lcInitialLevel === 1 ? "+V" : "−V");
+      renderLineCoding();
+    });
+
+    // Error Control Lab events
+    document.querySelectorAll("[data-err-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => setErrorLabTab(btn.dataset.errTab));
+    });
+    $("crcComputeBtn").addEventListener("click", () => {
+      renderCrc(true);
+      if (state.crcSender) { HM.add({ module: "Error Lab", route: "CRC", input: state.crcSender.data + " ÷ " + state.crcSender.divisor, result: state.crcSender.codeword }); updateHistoryCounters(); }
+    });
+    document.querySelectorAll("[data-crc-data]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("crcDataInput").value = btn.dataset.crcData;
+        $("crcDivInput").value = btn.dataset.crcDiv;
+        renderCrc(true);
+      });
+    });
+    $("crcOutput").addEventListener("click", (e) => {
+      const bitBtn = e.target.closest("[data-crc-flip]");
+      if (bitBtn) {
+        const idx = Number(bitBtn.dataset.crcFlip);
+        const arr = state.crcReceivedBits.split("");
+        arr[idx] = arr[idx] === "0" ? "1" : "0";
+        state.crcReceivedBits = arr.join("");
+        renderCrc(false);
+      } else if (e.target.closest("#crcResetNoiseBtn")) {
+        renderCrc(true);
+      }
+    });
+
+    $("hammingEncodeBtn").addEventListener("click", () => {
+      renderHamming(true);
+      if (state.hammingEncoded) { HM.add({ module: "Error Lab", route: "Hamming", input: state.hammingEncoded.data, result: state.hammingEncoded.codeword }); updateHistoryCounters(); }
+    });
+    document.querySelectorAll("[data-ham]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("hammingDataInput").value = btn.dataset.ham;
+        renderHamming(true);
+      });
+    });
+    $("hammingOutput").addEventListener("click", (e) => {
+      const bitBtn = e.target.closest("[data-ham-flip]");
+      if (bitBtn) {
+        const idx = Number(bitBtn.dataset.hamFlip);
+        const arr = state.hammingReceivedBits.split("");
+        arr[idx] = arr[idx] === "0" ? "1" : "0";
+        state.hammingReceivedBits = arr.join("");
+        renderHamming(false);
+      } else if (e.target.closest("#hamResetNoiseBtn")) {
+        renderHamming(true);
+      }
+    });
+
+    $("parityComputeBtn").addEventListener("click", () => renderParity(true));
+    $("parityModeSelect").addEventListener("change", () => renderParity(true));
+    $("parityOutput").addEventListener("click", (e) => {
+      const bitBtn = e.target.closest("[data-par-flip]");
+      if (bitBtn) {
+        const idx = Number(bitBtn.dataset.parFlip);
+        const arr = state.parityReceivedBits.split("");
+        arr[idx] = arr[idx] === "0" ? "1" : "0";
+        state.parityReceivedBits = arr.join("");
+        renderParity(false);
+      } else if (e.target.closest("#parResetNoiseBtn")) {
+        renderParity(true);
+      }
+    });
+
+    $("checksumComputeBtn").addEventListener("click", () => {
+      state.checksumFlipBit = false;
+      renderChecksum();
+    });
+    $("checksumOutput").addEventListener("click", (e) => {
+      if (e.target.closest("#checksumToggleNoiseBtn")) {
+        state.checksumFlipBit = !state.checksumFlipBit;
+        renderChecksum();
+      }
+    });
+
+    // Framing & Capacity events
+    $("bitStuffBtn").addEventListener("click", () => {
+      renderBitStuffing();
+      const r = FL.bitStuff($("bitStuffInput").value);
+      if (r.ok) { HM.add({ module: "Framing", route: "Bit Stuff", input: r.original, result: r.stuffedPayload }); updateHistoryCounters(); }
+    });
+    $("bitStuffInput").addEventListener("input", renderBitStuffing);
+    $("byteStuffBtn").addEventListener("click", () => {
+      renderByteStuffing();
+      const r = FL.byteStuff($("byteStuffInput").value, "FLAG", "ESC");
+      if (r.ok) { HM.add({ module: "Framing", route: "Byte Stuff", input: r.originalTokens.join(" "), result: r.frame.map((t) => t.token).join(" ") }); updateHistoryCounters(); }
+    });
+    ["nyqBandwidth", "nyqLevels", "shanBandwidth", "shanSnr", "shanUnit"].forEach((id) => {
+      $(id).addEventListener("input", renderCapacities);
+      $(id).addEventListener("change", renderCapacities);
     });
 
     $("startQuizBtn").addEventListener("click", startQuiz);
@@ -974,11 +1449,20 @@
   function init() {
     initTheme();
     updateInputHints();
-    buildDigitReferenceTable();
-    updateRgbDemo();
     updateHistoryCounters();
     bindEvents();
     runConversion({ save: false });
+    setSimMode("ascii");
+    renderAscii();
+    renderIpv4();
+    renderLineCoding();
+    renderCrc(true);
+    renderHamming(true);
+    renderParity(true);
+    renderChecksum();
+    renderBitStuffing();
+    renderByteStuffing();
+    renderCapacities();
   }
 
   if (document.readyState === "loading") {

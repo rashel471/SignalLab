@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RadixLab — Number System Conversion & Visualization Simulator
+   SignalLab — Number System Conversion & Visualization Simulator
    Stylesheet: Design Tokens, Dark/Light Themes, Layout & Animations
    ========================================================================== */
 
@@ -2171,92 +2171,6 @@ select:focus-visible,
 }
 
 /* ==========================================================================
-   ABOUT & DEVELOPER INFO
-   ========================================================================== */
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.about-card h4 {
-  font-size: 1.05rem;
-  margin-bottom: 10px;
-}
-.about-card p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin-bottom: 10px;
-}
-.tech-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 14px;
-}
-.tech-pill {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  color: var(--accent);
-}
-
-.developer-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-}
-.dev-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  background: var(--gradient-brand);
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 1.4rem;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.dev-details {
-  flex: 1;
-}
-.dev-header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 4px;
-}
-.dev-subtitle {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-.dev-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.meta-label {
-  display: block;
-  font-size: 0.73rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin-bottom: 2px;
-}
-.dev-meta-grid strong {
-  font-size: 0.88rem;
-  word-break: break-word;
-}
-
-/* ==========================================================================
    Toast Notifications
    ========================================================================== */
 .toast-container {
@@ -2312,9 +2226,6 @@ select:focus-visible,
   .quiz-setup-grid {
     grid-template-columns: 1fr;
   }
-  .dev-meta-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 860px) {
@@ -2339,7 +2250,6 @@ select:focus-visible,
     padding: 18px 16px 32px;
   }
   .learn-grid-2,
-  .about-grid,
   .difficulty-grid {
     grid-template-columns: 1fr;
   }
@@ -2357,8 +2267,7 @@ select:focus-visible,
   .reason-grid,
   .stats-grid,
   .quiz-options,
-  .all-bases-grid,
-  .dev-meta-grid {
+  .all-bases-grid {
     grid-template-columns: 1fr;
   }
   .base-selector-row {
@@ -2368,8 +2277,7 @@ select:focus-visible,
     width: 100%;
     height: 38px;
   }
-  .summary-hero,
-  .developer-card {
+  .summary-hero {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -2385,5 +2293,261 @@ select:focus-visible,
   }
   .slider-row {
     grid-template-columns: 22px 1fr 94px;
+  }
+}
+
+/* ==========================================================================
+   DATA COMMUNICATION LAB STYLES (Line Coding, Error Control, Framing)
+   ========================================================================== */
+.card-sub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 4px 0 14px;
+}
+
+.inline-form-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.inline-form-row .compact-input {
+  flex: 1;
+  min-width: 210px;
+}
+
+.compact-input {
+  height: 46px;
+  padding: 0 14px;
+  font-size: 1rem;
+}
+
+.dc-output-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* Line Coding SVG Waveforms */
+.lc-controls-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 14px;
+  align-items: end;
+}
+
+.waveform-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+.waveform-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.wf-scroll {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+.waveform-svg {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: auto;
+}
+.wf-ref {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+.wf-axis {
+  stroke: var(--border-strong);
+  stroke-width: 1.3;
+}
+.wf-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.wf-ylabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+.wf-bit {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--text-secondary);
+}
+.wf-bit-one {
+  fill: var(--accent);
+}
+.wf-note {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--text-muted);
+}
+
+/* Error Control Lab */
+.err-form-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.bit-flip-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+.flip-bit {
+  min-width: 42px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-input);
+  font-family: var(--font-mono);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all var(--transition);
+}
+.flip-bit:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.flip-bit.is-parity {
+  border-color: rgba(129, 140, 248, 0.55);
+  background: var(--dec-bg);
+}
+.flip-bit.is-flipped {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+  box-shadow: 0 0 12px rgba(251, 113, 133, 0.25);
+}
+.flip-bit.is-stuffed {
+  border-color: var(--warning);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.flip-bit strong {
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+.flip-bit small {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.xor-steps-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  overflow-x: auto;
+}
+.xor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 8px;
+  border-bottom: 1px dashed var(--border);
+  white-space: nowrap;
+}
+.xor-row:last-child {
+  border-bottom: none;
+}
+
+.status-banner {
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.status-banner.ok {
+  background: var(--success-bg);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: var(--success);
+}
+.status-banner.err {
+  background: var(--danger-bg);
+  border-color: rgba(251, 113, 133, 0.38);
+  color: var(--danger);
+}
+
+/* Framing Tokens */
+.token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.frame-tok {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+}
+.frame-tok.tok-flag {
+  background: var(--dec-bg);
+  border-color: rgba(129, 140, 248, 0.45);
+  color: var(--dec);
+}
+.frame-tok.tok-esc {
+  background: var(--warning-bg);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: var(--warning);
+}
+.frame-tok.tok-escaped {
+  background: var(--hex-bg);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: var(--hex);
+}
+
+/* Capacity Result Metric */
+.capacity-result {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--accent-glow);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  text-align: center;
+}
+.capacity-result .cap-val {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.capacity-steps {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .lc-controls-grid,
+  .err-form-grid {
+    grid-template-columns: 1fr;
   }
 }
